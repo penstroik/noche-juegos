@@ -37,7 +37,7 @@
         <span class="text-2xl sm:text-3xl shrink-0">🎲</span>
         <div class="min-w-0">
           <h1 class="font-display text-lg sm:text-2xl font-bold leading-none truncate">Noche de Juegos</h1>
-          <p class="text-[11px] sm:text-xs text-indigo-100 font-medium mt-0.5 truncate">40 juegos · Sesiones por ambiente</p>
+          <p class="text-[11px] sm:text-xs text-indigo-100 font-medium mt-0.5 truncate">40 juegos · +2.100 tarjetas</p>
         </div>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
@@ -169,6 +169,7 @@
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <button id="btn-session-next" onclick="nextSessionGame()" class="px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 active:scale-95 text-amber-950 font-display font-bold text-xs shadow-sm transition">Siguiente juego ➡️</button>
+            <button onclick="editActiveSessionNow()" class="px-2.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-display font-bold text-xs transition" title="Editar esta sesión">✏️</button>
             <button onclick="openSessionsModal()" class="px-2.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-display font-bold text-xs transition" title="Cambiar sesión">🔄</button>
             <button onclick="exitActiveSession()" class="px-2.5 py-2 rounded-xl bg-white/15 hover:bg-rose-500/80 text-white font-bold text-xs transition" title="Salir de la sesión">✕</button>
           </div>
@@ -367,23 +368,27 @@
     <div class="bg-white w-full max-w-xl rounded-t-3xl sm:rounded-3xl max-h-[90vh] flex flex-col shadow-2xl animate-pop">
       <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-indigo-50 via-purple-50 to-rose-50 rounded-t-3xl">
         <div class="min-w-0 pr-2">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 block">🎯 Sin marearse con 40 juegos</span>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 block">🎯 Rutas listas o editables a tu gusto</span>
           <h3 class="font-display text-lg sm:text-xl font-bold text-slate-900">Sesiones de Juego</h3>
         </div>
         <button onclick="closeModal('modal-sessions')" class="w-8 h-8 rounded-full bg-white/80 hover:bg-white font-bold text-slate-600 shrink-0">✕</button>
       </div>
       <div class="px-4 pt-3 pb-2 border-b border-slate-100 flex gap-2 bg-white">
-        <button id="sessions-tab-presets" onclick="switchSessionsModalTab('presets')" class="flex-1 py-2 rounded-xl font-display font-bold text-xs sm:text-sm bg-indigo-600 text-white shadow-xs transition">✨ Sesiones listas</button>
-        <button id="sessions-tab-custom" onclick="switchSessionsModalTab('custom')" class="flex-1 py-2 rounded-xl font-display font-bold text-xs sm:text-sm bg-slate-100 text-slate-600 hover:bg-slate-200 transition">🛠️ Armar a medida</button>
+        <button id="sessions-tab-presets" onclick="switchSessionsModalTab('presets')" class="flex-1 py-2 rounded-xl font-display font-bold text-xs sm:text-sm bg-indigo-600 text-white shadow-xs transition">✨ Mis sesiones</button>
+        <button id="sessions-tab-custom" onclick="startNewCustomSessionTab()" class="flex-1 py-2 rounded-xl font-display font-bold text-xs sm:text-sm bg-slate-100 text-slate-600 hover:bg-slate-200 transition">🛠️ Nueva / Editar</button>
       </div>
       <div id="sessions-panel-presets" class="p-4 overflow-y-auto space-y-3 flex-1"></div>
-      <div id="sessions-panel-custom" class="hidden p-4 overflow-y-auto space-y-3.5 flex-1">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <div>
-            <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Nombre de tu sesión *</label>
+      <div id="sessions-panel-custom" class="hidden p-4 overflow-y-auto space-y-3 flex-1">
+        <div id="session-editing-banner" class="hidden bg-amber-50 border border-amber-300 rounded-2xl px-3 py-2 flex items-center justify-between gap-2">
+          <span id="session-editing-label" class="text-xs font-display font-bold text-amber-950 truncate">✏️ Editando sesión</span>
+          <button type="button" onclick="cancelSessionEdit()" class="text-xs font-bold text-amber-800 hover:underline shrink-0">Cancelar edición</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+          <div class="sm:col-span-7">
+            <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Nombre de la sesión *</label>
             <input type="text" id="custom-session-name" placeholder="Ej: Asado viernes / Cumple..." class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:bg-white focus:outline-none text-sm font-semibold">
           </div>
-          <div>
+          <div class="sm:col-span-5">
             <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Ambiente inicial</label>
             <select id="custom-session-tone" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold">
               <option value="familiar">👨‍👩‍👧‍👦 Familiar</option>
@@ -392,15 +397,33 @@
             </select>
           </div>
         </div>
-        <div class="flex items-center justify-between gap-2">
-          <input type="text" id="custom-session-search" oninput="renderCustomSessionBuilder()" placeholder="🔎 Filtrar juegos para agregar..." class="flex-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium focus:outline-none focus:border-indigo-500">
-          <span id="custom-session-count" class="px-2.5 py-1.5 rounded-xl bg-indigo-100 text-indigo-800 font-display font-bold text-xs shrink-0">0 elegidos</span>
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <label class="text-[11px] font-bold uppercase text-slate-500">Ícono y nota breve</label>
+            <div id="custom-session-icon-pills" class="flex gap-1 overflow-x-auto no-scrollbar"></div>
+          </div>
+          <input type="text" id="custom-session-desc" placeholder="Descripción corta opcional (ej: 100% sentados, sin papel...)" class="w-full px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:bg-white focus:outline-none text-xs font-medium">
         </div>
-        <div id="custom-session-selected-preview" class="hidden flex-wrap gap-1 bg-indigo-50/70 p-2 rounded-2xl border border-indigo-100"></div>
-        <div id="custom-session-games-list" class="space-y-1.5 max-h-60 overflow-y-auto pr-1"></div>
-        <div class="flex gap-2 pt-1">
-          <button type="button" onclick="clearCustomSessionDraft()" class="px-3.5 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-display font-bold text-xs">Limpiar</button>
-          <button type="button" onclick="saveAndStartCustomSession()" class="flex-1 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-sm shadow-md">💾 Guardar e Iniciar Sesión</button>
+
+        <!-- LISTA ORDENADA DE JUEGOS ELEGIDOS (REORDENABLE ↑/↓) -->
+        <div class="bg-indigo-50/70 p-2.5 rounded-2xl border border-indigo-100 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase text-indigo-900">📋 Orden de tu sesión</span>
+            <span id="custom-session-count" class="px-2 py-0.5 rounded-lg bg-indigo-600 text-white font-display font-bold text-[11px]">0 elegidos</span>
+          </div>
+          <div id="custom-session-selected-preview" class="space-y-1.5 max-h-40 overflow-y-auto pr-0.5"></div>
+        </div>
+
+        <!-- BUSCADOR PARA AGREGAR/QUITAR DEL CATÁLOGO -->
+        <div class="space-y-2">
+          <input type="text" id="custom-session-search" oninput="renderCustomSessionBuilder()" placeholder="🔎 Buscar juego para agregar o quitar..." class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium focus:outline-none focus:border-indigo-500">
+          <div id="custom-session-games-list" class="space-y-1.5 max-h-48 overflow-y-auto pr-1"></div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 pt-1 border-t border-slate-100">
+          <button type="button" onclick="clearCustomSessionDraft()" class="px-3 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-display font-bold text-xs">Limpiar</button>
+          <button type="button" onclick="saveSessionFromBuilder(false)" class="flex-1 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold text-xs sm:text-sm shadow-sm">💾 Guardar</button>
+          <button type="button" onclick="saveSessionFromBuilder(true)" class="flex-1 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-xs sm:text-sm shadow-md">▶️ Guardar e Iniciar</button>
         </div>
       </div>
     </div>
@@ -639,7 +662,8 @@
 
   <script src="./catalogo.js"></script>
   <script>
-    const STORAGE_KEYS = { SESSION: 'ndj_session_v2', GAMES: 'ndj_games_v2', WILDCARDS: 'ndj_wildcards_v2', CUSTOM_SESSIONS: 'ndj_custom_sessions_v2' };
+    const STORAGE_KEYS = { SESSION: 'ndj_session_v2', GAMES: 'ndj_games_v2', WILDCARDS: 'ndj_wildcards_v2', CUSTOM_SESSIONS: 'ndj_custom_sessions_v2', SESSIONS: 'ndj_sessions_v2' };
+    const SESSION_ICONS = ['🎯', '👨‍👩‍👧‍👦', '🔥', '🍽️', '🕵️', '🎵', '⚡', '🏆', '⭐', '🎉', '🎲', '🍻'];
     const PRESET_SESSIONS = [
       {
         id: 'junta-familiar', title: 'Junta Familiar', icon: '👨‍👩‍👧‍👦', vibe: 'Todas las edades',
@@ -727,7 +751,7 @@
       secretSession: null, multiSelectedTeams: [],
       soundEnabled: true, scoreHistory: [], editingGameId: null,
       creatorTempItems: [], lastFocusedCreatorInput: { idx: 0, field: 'main' }, currentResolvedCard: null,
-      activeSession: null, customSessions: [], customSessionDraftIds: [], sessionsModalTab: 'presets'
+      activeSession: null, sessions: [], editingSessionId: null, customSessionDraftIds: [], customSessionIcon: '⭐', sessionsModalTab: 'presets', openedSessionEditorFromLive: false
     };
 
     function escapeHtml(t) { if (!t) return ''; const d = document.createElement('div'); d.textContent = String(t); return d.innerHTML; }
@@ -928,22 +952,87 @@
       playSuccessSound(); startPlayingGame(pick.id); showToast(`Sugerencia: ${pick.title}`, '🎲');
     }
 
-    // ==================== SESIONES DE JUEGO POR AMBIENTE ====================
+    // ==================== SESIONES DE JUEGO POR AMBIENTE (100% EDITABLES) ====================
     function loadCustomSessions() {
       try {
-        const s = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_SESSIONS) || 'null');
-        state.customSessions = Array.isArray(s) ? s.filter(x => x && x.title && Array.isArray(x.gameIds) && x.gameIds.length) : [];
-      } catch (e) { state.customSessions = []; }
+        const savedAll = JSON.parse(localStorage.getItem(STORAGE_KEYS.SESSIONS) || 'null');
+        if (Array.isArray(savedAll) && savedAll.length) {
+          state.sessions = savedAll.filter(x => x && x.id && x.title && Array.isArray(x.gameIds) && x.gameIds.length);
+          // Asegurar que aparezca cualquier sesión base nueva que no exista todavía
+          const ids = new Set(state.sessions.map(x => x.id));
+          PRESET_SESSIONS.forEach(p => { if (!ids.has(p.id)) state.sessions.push(JSON.parse(JSON.stringify(p))); });
+          return;
+        }
+        // Migración suave desde versión anterior (ndj_custom_sessions_v2)
+        const oldCustom = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_SESSIONS) || 'null');
+        const validOld = Array.isArray(oldCustom)
+          ? oldCustom.filter(x => x && x.title && Array.isArray(x.gameIds) && x.gameIds.length).map(x => ({ ...x, isCustom: true }))
+          : [];
+        state.sessions = [...validOld, ...JSON.parse(JSON.stringify(PRESET_SESSIONS))];
+        saveAllSessions();
+      } catch (e) {
+        state.sessions = JSON.parse(JSON.stringify(PRESET_SESSIONS));
+      }
     }
-    function saveCustomSessions() {
-      try { localStorage.setItem(STORAGE_KEYS.CUSTOM_SESSIONS, JSON.stringify(state.customSessions)); } catch (e) {}
+    function saveAllSessions() {
+      try { localStorage.setItem(STORAGE_KEYS.SESSIONS, JSON.stringify(state.sessions)); } catch (e) {}
     }
-    function getAllSessions() { return [...state.customSessions, ...PRESET_SESSIONS]; }
+    function getAllSessions() { return state.sessions; }
+
+    function estimateSessionDuration(cnt) {
+      const mins = Math.max(20, Math.round((cnt * 22) / 10) * 10);
+      return mins >= 60 ? `~${(mins / 60).toFixed(1).replace('.0', '').replace('.', ',')} h` : `~${mins} min`;
+    }
 
     function openSessionsModal(defaultTab = 'presets') {
-      state.sessionsModalTab = defaultTab;
+      state.openedSessionEditorFromLive = false;
+      if (defaultTab === 'presets') state.editingSessionId = null;
       switchSessionsModalTab(defaultTab);
       openModal('modal-sessions');
+    }
+
+    function startNewCustomSessionTab() {
+      if (state.sessionsModalTab !== 'custom') {
+        state.editingSessionId = null;
+        state.customSessionDraftIds = [];
+        state.customSessionIcon = '⭐';
+        document.getElementById('custom-session-name').value = '';
+        document.getElementById('custom-session-tone').value = state.toneFilter || 'familiar';
+        document.getElementById('custom-session-desc').value = '';
+        document.getElementById('custom-session-search').value = '';
+      }
+      switchSessionsModalTab('custom');
+    }
+
+    function openEditSession(sessionId, fromLive = false) {
+      const s = state.sessions.find(x => x.id === sessionId);
+      if (!s) return;
+      state.editingSessionId = s.id;
+      state.openedSessionEditorFromLive = fromLive;
+      state.customSessionDraftIds = s.gameIds.filter(gid => state.games.some(g => g.id === gid));
+      state.customSessionIcon = s.icon || '🎯';
+      document.getElementById('custom-session-name').value = s.title || '';
+      document.getElementById('custom-session-tone').value = ['familiar', 'mixto', 'adulto'].includes(s.tone) ? s.tone : 'familiar';
+      document.getElementById('custom-session-desc').value = s.desc || '';
+      document.getElementById('custom-session-search').value = '';
+      switchSessionsModalTab('custom');
+      openModal('modal-sessions');
+    }
+
+    function editActiveSessionNow() {
+      if (!state.activeSession?.id) { openSessionsModal('presets'); return; }
+      openEditSession(state.activeSession.id, true);
+    }
+
+    function cancelSessionEdit() {
+      state.editingSessionId = null;
+      state.customSessionDraftIds = [];
+      if (state.openedSessionEditorFromLive) {
+        state.openedSessionEditorFromLive = false;
+        closeModal('modal-sessions');
+        return;
+      }
+      switchSessionsModalTab('presets');
     }
 
     function switchSessionsModalTab(tab) {
@@ -953,6 +1042,7 @@
       document.getElementById('sessions-panel-custom').classList.toggle('hidden', isP);
       document.getElementById('sessions-tab-presets').className = `flex-1 py-2 rounded-xl font-display font-bold text-xs sm:text-sm transition ${isP ? 'bg-indigo-600 text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`;
       document.getElementById('sessions-tab-custom').className = `flex-1 py-2 rounded-xl font-display font-bold text-xs sm:text-sm transition ${!isP ? 'bg-indigo-600 text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`;
+      document.getElementById('sessions-tab-custom').textContent = state.editingSessionId ? '✏️ Editando sesión' : '🛠️ Nueva sesión';
       if (isP) renderSessionsModalPresets();
       else renderCustomSessionBuilder();
     }
@@ -965,41 +1055,52 @@
 
       let htmlOut = '';
       if (state.activeSession) {
-        htmlOut += `<div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3 flex items-center justify-between gap-2">
+        htmlOut += `<div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
           <div class="text-xs text-amber-950 min-w-0">
             <strong class="font-display text-sm block truncate">🎯 En curso: ${escapeHtml(state.activeSession.icon || '🎯')} ${escapeHtml(state.activeSession.title)}</strong>
             <span>Juego ${state.activeSession.currentIdx + 1} de ${state.activeSession.gameIds.length}</span>
           </div>
-          <button onclick="exitActiveSession();renderSessionsModalPresets()" class="px-3 py-1.5 rounded-xl bg-white border border-amber-300 text-rose-600 font-display font-bold text-xs shrink-0">✕ Salir</button>
+          <div class="flex gap-1.5 shrink-0">
+            <button onclick="openEditSession('${state.activeSession.id}', false)" class="px-2.5 py-1.5 rounded-xl bg-indigo-600 text-white font-display font-bold text-xs">✏️ Editar</button>
+            <button onclick="exitActiveSession();renderSessionsModalPresets()" class="px-2.5 py-1.5 rounded-xl bg-white border border-amber-300 text-rose-600 font-display font-bold text-xs">✕ Salir</button>
+          </div>
         </div>`;
       }
 
       htmlOut += getAllSessions().map(s => {
         const validGames = s.gameIds.map(gid => state.games.find(g => g.id === gid)).filter(Boolean);
         const isCurrent = activeId === s.id;
-        const isCustom = Boolean(s.isCustom);
+        const isPreset = PRESET_SESSIONS.some(p => p.id === s.id);
         const pills = validGames.map((g, i) => `<span class="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-semibold">${i + 1}. ${escapeHtml(g.title)}</span>`).join('');
         return `<div class="rounded-2xl p-3.5 border-2 transition space-y-2.5 ${isCurrent ? 'border-indigo-500 bg-indigo-50/40 ring-2 ring-indigo-100' : 'border-slate-200 bg-white hover:border-indigo-300'}">
           <div class="flex items-start justify-between gap-2">
             <div class="min-w-0">
               <div class="flex flex-wrap items-center gap-1.5 mb-1">
                 <span class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-indigo-100 text-indigo-800">${toneLabels[s.tone] || '👨‍👩‍👧‍👦 Familiar'}</span>
-                <span class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-slate-100 text-slate-600">🃏 ${validGames.length} juegos · ⏱️ ${escapeHtml(s.duration || '~1,5 h')}</span>
-                ${s.materials ? `<span class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-sky-50 text-sky-800">🎒 ${escapeHtml(s.materials)}</span>` : ''}
+                <span class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-slate-100 text-slate-600">🃏 ${validGames.length} juegos · ⏱️ ${escapeHtml(s.duration || estimateSessionDuration(validGames.length))}</span>
+                ${s.editedByUser ? '<span class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-amber-100 text-amber-900">Editada</span>' : ''}
               </div>
               <h4 class="font-display text-base sm:text-lg font-bold text-slate-900">${escapeHtml(s.icon || '🎯')} ${escapeHtml(s.title)}</h4>
               ${s.desc ? `<p class="text-xs text-slate-500 mt-0.5 leading-snug">${escapeHtml(s.desc)}</p>` : ''}
             </div>
-            ${isCustom ? `<button onclick="deleteCustomSession('${s.id}')" class="p-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold shrink-0" title="Eliminar sesión">🗑️</button>` : ''}
+            <div class="flex items-center gap-1 shrink-0">
+              ${isPreset && s.editedByUser ? `<button onclick="resetSinglePresetSession('${s.id}')" class="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold" title="Restaurar versión original">↺</button>` : ''}
+              ${!isPreset ? `<button onclick="deleteCustomSession('${s.id}')" class="p-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold" title="Eliminar sesión">🗑️</button>` : ''}
+            </div>
           </div>
           <div class="flex flex-wrap gap-1">${pills || '<span class="text-xs text-rose-500 italic">Faltan juegos base (usa Restaurar 40)</span>'}</div>
           <div class="flex gap-2 pt-0.5">
+            <button onclick="openEditSession('${s.id}', false)" class="px-3.5 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 font-display font-bold text-xs sm:text-sm transition active:scale-95">✏️ Editar</button>
             <button onclick="startSessionById('${s.id}')" ${!validGames.length ? 'disabled' : ''} class="flex-1 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm shadow-xs transition active:scale-95 ${validGames.length ? 'bg-indigo-600 hover:bg-indigo-700 text-white' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}">
               ${isCurrent ? '🔄 Reiniciar esta sesión' : '▶️ Iniciar Sesión'}
             </button>
           </div>
         </div>`;
       }).join('');
+
+      htmlOut += `<div class="pt-2 flex justify-center">
+        <button onclick="restoreDefaultSessions()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-display font-bold text-xs transition">↺ Restaurar las 7 sesiones originales</button>
+      </div>`;
 
       container.innerHTML = htmlOut;
     }
@@ -1066,7 +1167,6 @@
 
     function renderSessionUI() {
       const s = state.activeSession;
-      // Tab 2 banner status / quick picks
       const tab2Status = document.getElementById('tab2-session-status');
       if (tab2Status) {
         if (s && s.gameIds?.length) {
@@ -1075,18 +1175,17 @@
               <span class="text-xs font-bold">✅ Activa: ${escapeHtml(s.icon || '🎯')} ${escapeHtml(s.title)} (Juego ${s.currentIdx + 1}/${s.gameIds.length})</span>
               <div class="flex gap-1.5">
                 <button onclick="switchTab('jugar')" class="px-2.5 py-1 rounded-xl bg-white text-indigo-900 font-display font-bold text-xs">▶️ Seguir</button>
-                <button onclick="exitActiveSession()" class="px-2.5 py-1 rounded-xl bg-white/20 hover:bg-rose-500/80 text-white font-bold text-xs">✕ Salir</button>
+                <button onclick="openEditSession('${s.id}', false)" class="px-2.5 py-1 rounded-xl bg-white/20 hover:bg-white/30 text-white font-display font-bold text-xs">✏️ Editar</button>
+                <button onclick="exitActiveSession()" class="px-2.5 py-1 rounded-xl bg-white/20 hover:bg-rose-500/80 text-white font-bold text-xs">✕</button>
               </div>
             </div>`;
         } else {
-          tab2Status.innerHTML = ['junta-familiar', 'previa-amigos', 'sobremesa-tranquila', 'expres-sin-nada'].map(id => {
-            const p = PRESET_SESSIONS.find(x => x.id === id);
-            return p ? `<button onclick="startSessionById('${p.id}')" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 text-white font-display font-bold text-xs transition">${p.icon} ${escapeHtml(p.title)}</button>` : '';
-          }).join('') + `<button onclick="openSessionsModal('custom')" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-display font-bold text-xs transition">🛠️ Armar mía</button>`;
+          tab2Status.innerHTML = state.sessions.slice(0, 4).map(p =>
+            `<button onclick="startSessionById('${p.id}')" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 text-white font-display font-bold text-xs transition">${escapeHtml(p.icon || '🎯')} ${escapeHtml(p.title)}</button>`
+          ).join('') + `<button onclick="openSessionsModal('custom');startNewCustomSessionTab()" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-display font-bold text-xs transition">🛠️ Armar mía</button>`;
         }
       }
 
-      // Tab 3 live session progress bar
       const liveBar = document.getElementById('live-session-bar');
       const noBar = document.getElementById('live-no-session-bar');
       if (!liveBar || !noBar) return;
@@ -1118,6 +1217,12 @@
       }).join('');
     }
 
+    function setCustomSessionIcon(ico) {
+      state.customSessionIcon = ico;
+      renderCustomSessionBuilder();
+      playBeep(620, .05);
+    }
+
     function toggleCustomSessionGame(gid) {
       const idx = state.customSessionDraftIds.indexOf(gid);
       if (idx === -1) state.customSessionDraftIds.push(gid);
@@ -1125,24 +1230,58 @@
       playBeep(idx === -1 ? 640 : 420, .05);
       renderCustomSessionBuilder();
     }
-    function clearCustomSessionDraft() {
-      state.customSessionDraftIds = [];
-      document.getElementById('custom-session-name').value = '';
+
+    function moveCustomSessionGame(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= state.customSessionDraftIds.length) return;
+      const arr = state.customSessionDraftIds;
+      [arr[idx], arr[target]] = [arr[target], arr[idx]];
+      playBeep(580, .05);
       renderCustomSessionBuilder();
     }
+
+    function clearCustomSessionDraft() {
+      state.customSessionDraftIds = [];
+      if (!state.editingSessionId) {
+        document.getElementById('custom-session-name').value = '';
+        document.getElementById('custom-session-desc').value = '';
+      }
+      renderCustomSessionBuilder();
+    }
+
     function renderCustomSessionBuilder() {
       const q = (document.getElementById('custom-session-search')?.value || '').trim().toLowerCase();
       document.getElementById('custom-session-count').textContent = `${state.customSessionDraftIds.length} elegidos`;
 
+      const editBanner = document.getElementById('session-editing-banner');
+      if (state.editingSessionId) {
+        const orig = state.sessions.find(x => x.id === state.editingSessionId);
+        editBanner.classList.remove('hidden');
+        document.getElementById('session-editing-label').textContent = `✏️ Editando: ${orig ? orig.title : 'Sesión'}`;
+      } else {
+        editBanner.classList.add('hidden');
+      }
+
+      document.getElementById('custom-session-icon-pills').innerHTML = SESSION_ICONS.map(ico =>
+        `<button type="button" onclick="setCustomSessionIcon('${ico}')" class="w-7 h-7 rounded-lg text-sm flex items-center justify-center shrink-0 transition ${state.customSessionIcon === ico ? 'bg-indigo-600 ring-2 ring-indigo-300 scale-105' : 'bg-slate-100 hover:bg-slate-200'}">${ico}</button>`
+      ).join('');
+
       const prev = document.getElementById('custom-session-selected-preview');
       if (state.customSessionDraftIds.length) {
-        prev.classList.remove('hidden'); prev.classList.add('flex');
         prev.innerHTML = state.customSessionDraftIds.map((gid, i) => {
           const g = state.games.find(x => x.id === gid);
-          return g ? `<button type="button" onclick="toggleCustomSessionGame('${gid}')" class="px-2 py-0.5 rounded-lg bg-indigo-600 text-white font-display font-bold text-[11px]">${i + 1}. ${escapeHtml(g.title)} ✕</button>` : '';
+          if (!g) return '';
+          return `<div class="flex items-center justify-between gap-1.5 bg-white px-2.5 py-1.5 rounded-xl border border-indigo-200/80 shadow-2xs">
+            <span class="font-display font-bold text-xs text-slate-800 truncate">${i + 1}. ${escapeHtml(g.title)}</span>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="moveCustomSessionGame(${i},-1)" ${i === 0 ? 'disabled' : ''} class="w-6 h-6 rounded-lg text-xs font-bold ${i === 0 ? 'text-slate-300 bg-slate-50' : 'text-indigo-700 bg-indigo-50 hover:bg-indigo-100'}" title="Subir">↑</button>
+              <button type="button" onclick="moveCustomSessionGame(${i},1)" ${i === state.customSessionDraftIds.length - 1 ? 'disabled' : ''} class="w-6 h-6 rounded-lg text-xs font-bold ${i === state.customSessionDraftIds.length - 1 ? 'text-slate-300 bg-slate-50' : 'text-indigo-700 bg-indigo-50 hover:bg-indigo-100'}" title="Bajar">↓</button>
+              <button type="button" onclick="toggleCustomSessionGame('${gid}')" class="w-6 h-6 rounded-lg text-xs font-bold text-rose-600 bg-rose-50 hover:bg-rose-100" title="Quitar">✕</button>
+            </div>
+          </div>`;
         }).join('');
       } else {
-        prev.classList.add('hidden'); prev.classList.remove('flex');
+        prev.innerHTML = '<p class="text-xs text-indigo-800/70 italic text-center py-1">Toca juegos de la lista de abajo para agregarlos en orden.</p>';
       }
 
       const listEl = document.getElementById('custom-session-games-list');
@@ -1158,28 +1297,103 @@
         </button>`;
       }).join('');
     }
-    function saveAndStartCustomSession() {
+
+    function saveSessionFromBuilder(startNow = false) {
+      if (state.customSessionDraftIds.length < 1) { showToast('Elige al menos 1 juego para la sesión', '⚠️'); return; }
       const name = (document.getElementById('custom-session-name')?.value || '').trim() || `Mi Sesión (${state.customSessionDraftIds.length} juegos)`;
       const tone = document.getElementById('custom-session-tone')?.value || 'familiar';
-      if (state.customSessionDraftIds.length < 2) { showToast('Elige al menos 2 juegos para tu sesión', '⚠️'); return; }
-      const mins = Math.round((state.customSessionDraftIds.length * 20) / 10) * 10;
-      const newSess = {
-        id: `custom-sess-${Date.now()}`, title: name, icon: '⭐', vibe: 'Personalizada',
-        duration: mins >= 60 ? `~${(mins / 60).toFixed(1).replace('.0', '')} h` : `~${mins} min`,
-        tone, materials: 'A tu gusto', desc: 'Sesión armada por ti.',
-        isCustom: true, gameIds: [...state.customSessionDraftIds]
-      };
-      state.customSessions.unshift(newSess);
-      saveCustomSessions();
+      const desc = (document.getElementById('custom-session-desc')?.value || '').trim();
+      const icon = state.customSessionIcon || '⭐';
+      const dur = estimateSessionDuration(state.customSessionDraftIds.length);
+      const validIds = [...state.customSessionDraftIds];
+
+      let targetId = state.editingSessionId;
+      if (targetId) {
+        const idx = state.sessions.findIndex(x => x.id === targetId);
+        if (idx !== -1) {
+          state.sessions[idx] = {
+            ...state.sessions[idx],
+            title: name, icon, tone, duration: dur,
+            desc: desc || state.sessions[idx].desc || '',
+            gameIds: validIds, editedByUser: true
+          };
+        }
+      } else {
+        targetId = `custom-sess-${Date.now()}`;
+        state.sessions.unshift({
+          id: targetId, title: name, icon, vibe: 'Personalizada',
+          duration: dur, tone, desc: desc || 'Sesión armada por ti.',
+          isCustom: true, editedByUser: true, gameIds: validIds
+        });
+      }
+
+      saveAllSessions();
+
+      // Si esta sesión está actualmente en curso y solo pulsó "Guardar", actualizar en vivo sin perder puntajes ni el juego actual
+      if (!startNow && state.activeSession?.id === targetId) {
+        const curGame = state.activeGameId;
+        const newIdx = validIds.indexOf(curGame);
+        state.activeSession = {
+          ...state.activeSession,
+          title: name, icon, tone,
+          gameIds: validIds,
+          completedIds: (state.activeSession.completedIds || []).filter(gid => validIds.includes(gid)),
+          currentIdx: newIdx !== -1 ? newIdx : Math.min(state.activeSession.currentIdx, validIds.length - 1)
+        };
+        saveSession();
+        populateLiveGameSelector();
+        if (newIdx === -1) selectLiveGame(validIds[state.activeSession.currentIdx], false);
+        renderSessionUI();
+      }
+
+      const cameFromLive = state.openedSessionEditorFromLive;
+      state.editingSessionId = null;
+      state.openedSessionEditorFromLive = false;
       state.customSessionDraftIds = [];
-      document.getElementById('custom-session-name').value = '';
-      startSessionById(newSess.id);
+
+      if (startNow) {
+        startSessionById(targetId);
+      } else {
+        playSuccessSound();
+        showToast('Sesión guardada y actualizada', '💾');
+        renderSessionUI();
+        if (cameFromLive) closeModal('modal-sessions');
+        else switchSessionsModalTab('presets');
+      }
     }
+
+    function resetSinglePresetSession(id) {
+      const orig = PRESET_SESSIONS.find(p => p.id === id);
+      const idx = state.sessions.findIndex(s => s.id === id);
+      if (!orig || idx === -1) return;
+      state.sessions[idx] = JSON.parse(JSON.stringify(orig));
+      saveAllSessions();
+      if (state.activeSession?.id === id) {
+        state.activeSession.title = orig.title;
+        state.activeSession.icon = orig.icon;
+        state.activeSession.gameIds = orig.gameIds.filter(gid => state.games.some(g => g.id === gid));
+        state.activeSession.currentIdx = Math.min(state.activeSession.currentIdx, Math.max(0, state.activeSession.gameIds.length - 1));
+        saveSession(); populateLiveGameSelector(); renderSessionUI();
+      }
+      renderSessionsModalPresets();
+      showToast(`Restaurada: ${orig.title}`, '↺');
+    }
+
+    function restoreDefaultSessions() {
+      const customs = state.sessions.filter(s => s.isCustom && !PRESET_SESSIONS.some(p => p.id === s.id));
+      state.sessions = [...customs, ...JSON.parse(JSON.stringify(PRESET_SESSIONS))];
+      saveAllSessions();
+      renderSessionsModalPresets();
+      renderSessionUI();
+      showToast('7 sesiones originales restauradas', '↺');
+    }
+
     function deleteCustomSession(id) {
-      state.customSessions = state.customSessions.filter(s => s.id !== id);
-      saveCustomSessions();
+      state.sessions = state.sessions.filter(s => s.id !== id);
+      saveAllSessions();
       if (state.activeSession?.id === id) exitActiveSession();
       renderSessionsModalPresets();
+      renderSessionUI();
       showToast('Sesión eliminada', '🗑️');
     }
 
@@ -1521,7 +1735,7 @@
     function exportBackupJson() {
       try {
         const now = new Date(), fn = `noche_de_juegos_v2_${now.toISOString().slice(0,10)}.json`;
-        const blob = new Blob([JSON.stringify({ app: 'Noche de Juegos', version: '2.1', exportedAt: now.toISOString(), games: state.games, wildcardPools }, null, 2)], { type: 'application/json' });
+        const blob = new Blob([JSON.stringify({ app: 'Noche de Juegos', version: '2.2', exportedAt: now.toISOString(), games: state.games, wildcardPools, sessions: state.sessions }, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob), a = document.createElement('a');
         a.href = url; a.download = fn; document.body.appendChild(a); a.click(); document.body.removeChild(a);
         setTimeout(() => URL.revokeObjectURL(url), 1000);
@@ -1564,9 +1778,18 @@
             });
             activeWildcardRemaining = {}; saveWildcards();
           }
-          if (!gCnt && !pCnt) throw new Error('empty');
-          renderGamesList(); populateLiveGameSelector(); selectLiveGame(state.games[0].id, false);
-          playSuccessSound(); showToast(`Importado: ${gCnt} juegos y ${pCnt} listas`, '📥');
+          let sCnt = 0;
+          if (Array.isArray(p.sessions)) {
+            const cleanS = p.sessions.filter(x => x && x.title && Array.isArray(x.gameIds) && x.gameIds.length);
+            if (cleanS.length) {
+              const sIds = new Set(cleanS.map(x => x.id));
+              state.sessions = [...cleanS, ...state.sessions.filter(x => !sIds.has(x.id))];
+              sCnt = cleanS.length; saveAllSessions();
+            }
+          }
+          if (!gCnt && !pCnt && !sCnt) throw new Error('empty');
+          renderGamesList(); populateLiveGameSelector(); renderSessionUI(); selectLiveGame(state.games[0].id, false);
+          playSuccessSound(); showToast(`Importado: ${gCnt} juegos, ${pCnt} listas${sCnt ? `, ${sCnt} sesiones` : ''}`, '📥');
         } catch (err) { playBeep(260, .2, 'sawtooth'); showToast('Archivo .json inválido', '⚠️'); }
       };
       r.readAsText(f, 'UTF-8');
