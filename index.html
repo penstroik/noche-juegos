@@ -26,6 +26,59 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     canvas#confetti-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10000; }
+    /* MODO OSCURO (v2.5) */
+    body.dark-mode { background-color: #0f172a; color: #f1f5f9; }
+    body.dark-mode .card-box { background: #1e293b; border-color: #334155; box-shadow: 0 2px 10px rgba(0,0,0,.35); }
+    body.dark-mode nav { background: rgba(15,23,42,.95); border-color: #334155; }
+    body.dark-mode #play-card-box { background: linear-gradient(135deg, #1e293b 0%, #0f172a 60%, #1e1b4b 100%); border-color: #475569; }
+    body.dark-mode .preset-btn { background: #334155; color: #e2e8f0; }
+    body.dark-mode .preset-btn:hover { background: #4f46e5; color: #ffffff; }
+    body.dark-mode .bg-white, body.dark-mode .bg-white\/95, body.dark-mode .bg-white\/90, body.dark-mode .bg-white\/80 { background-color: #1e293b; }
+    body.dark-mode header .bg-white\/15, body.dark-mode #live-session-bar .bg-white\/15, body.dark-mode #tab2-session-card .bg-white\/15 { background-color: rgba(255,255,255,.16); }
+    body.dark-mode #live-session-bar .bg-white, body.dark-mode #tab2-session-card .bg-white { background-color: #ffffff; color: #312e81; }
+    body.dark-mode .bg-slate-50, body.dark-mode .bg-slate-50\/70 { background-color: #0f172a; }
+    body.dark-mode .bg-slate-100 { background-color: #334155; }
+    body.dark-mode .bg-slate-200, body.dark-mode .bg-slate-200\/80 { background-color: #475569; }
+    body.dark-mode .text-slate-800, body.dark-mode .text-slate-900 { color: #f1f5f9; }
+    body.dark-mode .text-slate-700 { color: #e2e8f0; }
+    body.dark-mode .text-slate-600 { color: #cbd5e1; }
+    body.dark-mode .text-slate-500, body.dark-mode .text-slate-400 { color: #94a3b8; }
+    body.dark-mode .border-slate-100, body.dark-mode .border-slate-200, body.dark-mode .border-slate-200\/80, body.dark-mode .border-slate-200\/70, body.dark-mode .border-slate-300 { border-color: #334155; }
+    body.dark-mode .border-amber-200\/80, body.dark-mode .border-amber-200\/60, body.dark-mode .border-amber-200 { border-color: #475569; }
+    body.dark-mode .bg-indigo-50, body.dark-mode .bg-indigo-50\/90, body.dark-mode .bg-indigo-50\/70, body.dark-mode .bg-indigo-50\/40 { background-color: rgba(79,70,229,.18); }
+    body.dark-mode .bg-indigo-100 { background-color: rgba(99,102,241,.28); }
+    body.dark-mode .text-indigo-950, body.dark-mode .text-indigo-900, body.dark-mode .text-indigo-800, body.dark-mode .text-indigo-700, body.dark-mode .text-indigo-600 { color: #c7d2fe; }
+    body.dark-mode .border-indigo-100, body.dark-mode .border-indigo-200, body.dark-mode .border-indigo-200\/80, body.dark-mode .border-indigo-300 { border-color: rgba(129,140,248,.4); }
+    body.dark-mode .bg-rose-50, body.dark-mode .bg-rose-50\/80, body.dark-mode .bg-rose-50\/40 { background-color: rgba(244,63,94,.16); }
+    body.dark-mode .bg-rose-100 { background-color: rgba(244,63,94,.26); }
+    body.dark-mode .text-rose-900, body.dark-mode .text-rose-800, body.dark-mode .text-rose-700, body.dark-mode .text-rose-600 { color: #fda4af; }
+    body.dark-mode .border-rose-200, body.dark-mode .border-rose-300 { border-color: rgba(251,113,133,.4); }
+    body.dark-mode .bg-emerald-50 { background-color: rgba(16,185,129,.16); }
+    body.dark-mode .bg-emerald-100 { background-color: rgba(16,185,129,.26); }
+    body.dark-mode .text-emerald-950, body.dark-mode .text-emerald-900, body.dark-mode .text-emerald-800, body.dark-mode .text-emerald-700 { color: #a7f3d0; }
+    body.dark-mode .border-emerald-200, body.dark-mode .border-emerald-300 { border-color: rgba(52,211,153,.4); }
+    body.dark-mode .bg-amber-50 { background-color: rgba(245,158,11,.15); }
+    body.dark-mode .bg-amber-100, body.dark-mode .bg-amber-100\/70 { background-color: rgba(245,158,11,.24); }
+    body.dark-mode .text-amber-950, body.dark-mode .text-amber-900, body.dark-mode .text-amber-800 { color: #fde68a; }
+    body.dark-mode .bg-amber-400, body.dark-mode .bg-amber-300 { color: #451a03 !important; }
+    body.dark-mode .bg-purple-50 { background-color: rgba(147,51,234,.18); }
+    body.dark-mode .bg-purple-100 { background-color: rgba(147,51,234,.28); }
+    body.dark-mode .text-purple-950, body.dark-mode .text-purple-900, body.dark-mode .text-purple-800, body.dark-mode .text-purple-700 { color: #e9d5ff; }
+    body.dark-mode .border-purple-200, body.dark-mode .border-purple-300 { border-color: rgba(192,132,252,.4); }
+    body.dark-mode .bg-sky-50, body.dark-mode .bg-sky-50\/80 { background-color: rgba(14,165,233,.16); }
+    body.dark-mode .bg-sky-100 { background-color: rgba(14,165,233,.26); }
+    body.dark-mode .text-sky-900, body.dark-mode .text-sky-800, body.dark-mode .text-sky-700 { color: #bae6fd; }
+    body.dark-mode .border-sky-200, body.dark-mode .border-sky-300 { border-color: rgba(56,189,248,.4); }
+    body.dark-mode .bg-teal-50 { background-color: rgba(20,184,166,.16); }
+    body.dark-mode .bg-teal-100 { background-color: rgba(20,184,166,.26); }
+    body.dark-mode .text-teal-900, body.dark-mode .text-teal-800 { color: #99f6e4; }
+    body.dark-mode .border-teal-200 { border-color: rgba(45,212,191,.4); }
+    body.dark-mode .bg-orange-50 { background-color: rgba(249,115,22,.16); }
+    body.dark-mode .text-orange-950 { color: #fed7aa; }
+    body.dark-mode .border-orange-300 { border-color: rgba(251,146,60,.45); }
+    body.dark-mode input, body.dark-mode select { background-color: #0f172a; color: #f8fafc; border-color: #475569; }
+    body.dark-mode select option, body.dark-mode select optgroup { background-color: #1e293b; color: #f8fafc; }
+    body.dark-mode #modal-sessions .bg-gradient-to-r, body.dark-mode #modal-changelog .bg-gradient-to-r { background: linear-gradient(to right, #1e1b4b, #312e81); }
   </style>
 </head>
 <body class="text-slate-800 min-h-screen flex flex-col pb-24">
@@ -38,12 +91,15 @@
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
             <h1 class="font-display text-lg sm:text-2xl font-bold leading-none truncate">Noche de Juegos</h1>
-            <button onclick="openChangelogModal()" class="px-2 py-0.5 rounded-lg bg-white/20 hover:bg-white/30 active:scale-95 text-[11px] font-display font-bold tracking-wide shrink-0 transition" title="Ver historial de versiones">v2.4</button>
+            <button onclick="openChangelogModal()" class="px-2 py-0.5 rounded-lg bg-white/20 hover:bg-white/30 active:scale-95 text-[11px] font-display font-bold tracking-wide shrink-0 transition" title="Ver historial de versiones">v2.5</button>
           </div>
-          <p class="text-[11px] sm:text-xs text-indigo-100 font-medium mt-0.5 truncate">40 juegos · Flujos inteligentes</p>
+          <p class="text-[11px] sm:text-xs text-indigo-100 font-medium mt-0.5 truncate">40 juegos · Modo noche + SFX</p>
         </div>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btn-theme-toggle" onclick="toggleDarkMode()" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 transition flex items-center justify-center text-base" title="Cambiar modo claro/oscuro">
+          <span id="theme-icon">🌙</span>
+        </button>
         <button id="btn-sound-toggle" onclick="toggleSound()" class="p-2 sm:px-2.5 sm:py-2 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 transition flex items-center gap-1 text-xs font-semibold" title="Sonido">
           <span id="sound-icon" class="text-base">🔊</span><span class="hidden md:inline" id="sound-label">Sonido</span>
         </button>
@@ -61,13 +117,21 @@
     <!-- TAB 1: EQUIPOS -->
     <section id="tab-equipos" class="space-y-5 animate-pop">
       <div class="card-box p-4 sm:p-5">
-        <div class="flex items-center justify-between mb-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <h2 class="font-display text-lg sm:text-xl font-bold flex items-center gap-2">
             <span class="bg-indigo-100 text-indigo-600 w-8 h-8 rounded-xl flex items-center justify-center text-base">👥</span>
             Participantes (<span id="total-participants-count">0</span>)
           </h2>
-          <button onclick="clearAllParticipants()" class="text-xs font-semibold text-rose-500 hover:text-rose-700 px-2.5 py-1.5 rounded-lg hover:bg-rose-50">Limpiar</button>
+          <div class="flex items-center gap-1.5">
+            <button onclick="toggleSaveRosterForm()" class="text-xs font-display font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-2.5 py-1.5 rounded-xl active:scale-95 transition">💾 Guardar grupo</button>
+            <button onclick="clearAllParticipants()" class="text-xs font-semibold text-rose-500 hover:text-rose-700 px-2.5 py-1.5 rounded-lg hover:bg-rose-50">Limpiar</button>
+          </div>
         </div>
+        <div id="save-roster-form" class="hidden bg-indigo-50 border border-indigo-200 rounded-2xl p-2.5 mb-3 flex gap-2 animate-pop">
+          <input type="text" id="input-roster-name" placeholder="Nombre del grupo (ej: Familia, Amigos U...)" class="flex-1 px-3 py-2 rounded-xl bg-white border border-indigo-200 text-xs sm:text-sm font-semibold focus:outline-none focus:border-indigo-500" onkeypress="if(event.key==='Enter') saveCurrentRoster()">
+          <button onclick="saveCurrentRoster()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold text-xs shrink-0">✓ Guardar</button>
+        </div>
+        <div id="saved-rosters-bar" class="hidden flex-wrap items-center gap-1.5 mb-3 bg-slate-50 border border-slate-200/80 rounded-2xl p-2.5"></div>
         <div class="flex flex-col sm:flex-row gap-2 mb-3">
           <input type="text" id="input-participant" placeholder="Nombres separados por coma (ej: Alex, Camy, Diego, Sofía...)"
             class="flex-1 px-4 py-3 rounded-2xl bg-slate-50 border-2 border-slate-200 focus:border-indigo-500 focus:bg-white focus:outline-none text-base font-medium"
@@ -143,8 +207,11 @@
             <button onclick="setToneFilter('adulto')" data-tone="adulto" class="tone-btn px-3 py-1.5 rounded-xl font-display font-bold text-xs">🌶️ Adulto</button>
           </div>
         </div>
-        <input type="text" id="input-search-game" oninput="renderGamesList()" placeholder="🔎 Buscar juego (ej: Impostor, Bomba, Música, Time's Up...)"
-          class="w-full px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:bg-white focus:outline-none text-sm font-medium">
+        <div class="flex gap-2">
+          <input type="text" id="input-search-game" oninput="renderGamesList()" placeholder="🔎 Buscar juego (ej: Impostor, Bomba, Música...)"
+            class="flex-1 min-w-0 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:bg-white focus:outline-none text-sm font-medium">
+          <button type="button" id="btn-phone-only-filter" onclick="togglePhoneOnlyFilter()" class="px-3 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 font-display font-bold text-xs whitespace-nowrap shrink-0 active:scale-95 transition" title="Mostrar solo juegos que no requieren papel, lápiz ni parlante">📱 Solo celular</button>
+        </div>
         <div id="family-filter-bar" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
       </div>
 
@@ -227,7 +294,10 @@
           </div>
         </div>
         <div class="flex flex-wrap items-center justify-between gap-2 mt-3 pt-2.5 border-t border-slate-100">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Reloj rápido:</span>
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Reloj rápido:</span>
+            <span id="wakelock-pill" class="hidden text-[10px] font-display font-bold px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200" title="La pantalla no se suspenderá mientras juegan">🔆 Activa</span>
+          </div>
           <div class="flex flex-wrap items-center gap-1">
             <button type="button" onclick="applyTimerPreset(5)" class="preset-btn">5s</button>
             <button type="button" onclick="applyTimerPreset(10)" class="preset-btn">10s</button>
@@ -242,7 +312,18 @@
         </div>
       </div>
 
-      <div class="bg-gradient-to-br from-amber-50 via-white to-indigo-50/40 rounded-3xl p-4 sm:p-6 shadow-sm border-2 border-amber-200/80 space-y-3.5">
+      <!-- BOTONERA DE SHOW (SFX) Y COMODÍN DE MESA -->
+      <div class="card-box px-3 py-2 flex items-center justify-between gap-1.5 overflow-x-auto no-scrollbar">
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="playSfxError()" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-display font-bold text-xs active:scale-90 transition" title="Chicharra de error">❌ Error</button>
+          <button type="button" onclick="playSfxDrumroll()" class="px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 font-display font-bold text-xs active:scale-90 transition" title="Redoble de tambores">🥁 Redoble</button>
+          <button type="button" onclick="playSfxApplause()" class="px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 font-display font-bold text-xs active:scale-90 transition" title="Fanfarria y aplausos">👏 Bravo</button>
+          <button type="button" onclick="playSfxSuspense()" class="px-2.5 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-800 font-display font-bold text-xs active:scale-90 transition" title="Sonido de suspenso">😱 Suspenso</button>
+        </div>
+        <button type="button" onclick="openToolsModal()" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold text-xs shrink-0 shadow-xs active:scale-95 transition" title="Dado, Moneda y Jugador al azar">🧰 Dado / Moneda</button>
+      </div>
+
+      <div id="play-card-box" class="bg-gradient-to-br from-amber-50 via-white to-indigo-50/40 rounded-3xl p-4 sm:p-6 shadow-sm border-2 border-amber-200/80 space-y-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-1.5">
             <span id="card-type-badge" class="px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-indigo-100 text-indigo-700">❓ Trivia</span>
@@ -250,6 +331,7 @@
           </div>
           <div class="flex flex-wrap items-center gap-1.5 ml-auto">
             <button id="btn-reroll-wildcard" onclick="rerollCurrentCardWildcards()" class="hidden px-2.5 py-1 rounded-full bg-purple-600 hover:bg-purple-700 active:scale-95 text-white font-display font-bold text-xs shadow-xs">🎲 Nuevo azar</button>
+            <button id="btn-hide-card" onclick="hideCurrentCard()" class="px-2 py-1 rounded-full bg-slate-200/80 hover:bg-rose-100 hover:text-rose-700 active:scale-95 text-slate-600 font-bold text-xs transition" title="Ocultar esta tarjeta para que no vuelva a salir">👎</button>
             <button onclick="reshuffleActiveDeck(true)" class="px-2.5 py-1 rounded-full bg-slate-200/80 hover:bg-slate-300 active:scale-95 text-slate-700 font-display font-bold text-xs">🔀 Rebarajar</button>
             <span id="card-counter" class="text-xs font-bold text-slate-500 bg-white/80 px-2.5 py-1 rounded-full border border-slate-200/70">1/10</span>
           </div>
@@ -444,13 +526,32 @@
     </div>
   </div>
 
+  <!-- MODAL: COMODÍN DE MESA (DADO / MONEDA / JUGADOR) -->
+  <div id="modal-tools" class="fixed inset-0 bg-slate-900/65 backdrop-blur-sm z-[9996] hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl animate-pop space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 block">🧰 Utilidades de mesa</span>
+          <h3 class="font-display text-lg font-bold text-slate-900">Comodín de Azar</h3>
+        </div>
+        <button onclick="closeModal('modal-tools')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 font-bold text-slate-600">✕</button>
+      </div>
+      <div class="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-2xl">
+        <button id="tool-tab-coin" onclick="switchToolTab('coin')" class="py-2 rounded-xl font-display font-bold text-xs bg-indigo-600 text-white shadow-xs transition">🪙 Moneda</button>
+        <button id="tool-tab-dice" onclick="switchToolTab('dice')" class="py-2 rounded-xl font-display font-bold text-xs text-slate-600 hover:bg-slate-200 transition">🎲 Dado</button>
+        <button id="tool-tab-player" onclick="switchToolTab('player')" class="py-2 rounded-xl font-display font-bold text-xs text-slate-600 hover:bg-slate-200 transition">👤 Jugador</button>
+      </div>
+      <div id="tool-body" class="py-3 text-center space-y-4"></div>
+    </div>
+  </div>
+
   <!-- MODAL: HISTORIAL DE VERSIONES -->
   <div id="modal-changelog" class="fixed inset-0 bg-slate-900/65 backdrop-blur-sm z-[9999] hidden items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl max-h-[85vh] flex flex-col shadow-2xl animate-pop">
       <div class="p-4 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-indigo-50 to-purple-50 rounded-t-3xl">
         <div>
           <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 block">Versión instalada</span>
-          <h3 class="font-display text-lg font-bold text-slate-900">📋 Noche de Juegos v2.4</h3>
+          <h3 class="font-display text-lg font-bold text-slate-900">📋 Noche de Juegos v2.5</h3>
         </div>
         <button onclick="closeModal('modal-changelog')" class="w-8 h-8 rounded-full bg-white/80 hover:bg-white font-bold text-slate-600">✕</button>
       </div>
@@ -555,6 +656,10 @@
             <span class="text-xs font-bold uppercase text-indigo-900">Tarjetas (<span id="creator-items-count">0</span>)</span>
             <button type="button" onclick="openWildcardManager()" class="text-[11px] font-bold text-purple-700 hover:underline">⚙️ Listas de azar</button>
           </div>
+          <div id="creator-hidden-cards-banner" class="hidden bg-amber-50 border border-amber-300 rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-xs text-amber-950">
+            <span id="creator-hidden-cards-text" class="font-semibold">👎 0 tarjetas ocultas</span>
+            <button type="button" onclick="restoreHiddenCardsForEditingGame()" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-500 text-amber-950 font-display font-bold text-[11px] shrink-0">↺ Restaurar</button>
+          </div>
           <div id="creator-wildcard-chips" class="flex flex-wrap gap-1 max-h-20 overflow-y-auto bg-white/90 p-2 rounded-xl border border-indigo-200/70"></div>
           <div id="creator-items-list" class="space-y-2 max-h-56 overflow-y-auto pr-1"></div>
           <button type="button" onclick="addEmptyCreatorRow()" class="w-full py-2 rounded-xl border-2 border-dashed border-indigo-300 text-indigo-700 font-display font-bold text-xs">➕ Agregar tarjeta</button>
@@ -657,6 +762,7 @@
       </div>
       <div id="podium-visual" class="flex items-end justify-center gap-2 sm:gap-4 min-h-[12rem] mb-5 px-2"></div>
       <div id="podium-full-list" class="space-y-2 text-left mb-5 max-h-48 overflow-y-auto pr-1"></div>
+      <button onclick="copyPodiumSummary()" class="w-full py-3 px-4 mb-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 active:scale-[.99] text-white font-display font-bold text-sm sm:text-base shadow-md transition flex items-center justify-center gap-1.5">📋 Copiar resumen para WhatsApp</button>
       <div class="flex flex-col sm:flex-row gap-2">
         <button onclick="closePodium()" class="flex-1 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 font-display font-bold text-slate-800">Seguir Jugando</button>
         <button onclick="resetScoresForNewParty()" class="flex-1 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold shadow-md">🔄 Puntajes a 0</button>
@@ -670,7 +776,7 @@
 
   <script src="./catalogo.js"></script>
   <script>
-    const APP_VERSION = '2.4';
+    const APP_VERSION = '2.5';
     const GAME_FLOW_DEFAULTS = {
       'cultura-chupistica': 'continuous',
       'la-bomba': 'continuous',
@@ -697,6 +803,17 @@
     const GROUP_FREE_IDS = new Set(['el-impostor', 'infiltrado', 'top-ten']);
     const CONTINUOUS_NO_ROTATE_IDS = new Set(['que-dice-la-gente']);
     const APP_CHANGELOG = [
+      {
+        ver: 'v2.5', date: '24 Dic 2026', title: 'Modo oscuro, Wake Lock, SFX, Rosters y herramientas de show',
+        changes: [
+          'Pantalla siempre encendida (Wake Lock) automática mientras estás en ¡A Jugar! o con el reloj corriendo.',
+          'Modo oscuro (🌙) para jugar cómodo de noche sin encandilar ni delatar tarjetas secretas.',
+          'Listas guardadas de participantes (ej. Familia / Amigos) en 1. Equipos para cargar grupos en un toque.',
+          'Filtro 📱 Solo celular en 2. Juegos (27 juegos sin papel, lápiz ni parlante).',
+          'Mini botonera de sonidos de programa (❌ Error, 🥁 Redoble, 👏 Bravo, 😱 Suspenso) y Comodín de Mesa (🪙 Moneda, 🎲 Dado d6/d10/d20/2d6 y 👤 Jugador al azar).',
+          'Botón 🎲 Sortear quién parte, contador de tarjetas jugadas por juego, descartar tarjeta al vuelo (👎) y botón 📋 Copiar resumen del Podio para WhatsApp.'
+        ]
+      },
       {
         ver: 'v2.4', date: '24 Dic 2026', title: 'Flujos de puntaje a medida para los 40 juegos',
         changes: [
@@ -737,7 +854,7 @@
         ]
       }
     ];
-    const STORAGE_KEYS = { SESSION: 'ndj_session_v2', GAMES: 'ndj_games_v2', WILDCARDS: 'ndj_wildcards_v2', CUSTOM_SESSIONS: 'ndj_custom_sessions_v2', SESSIONS: 'ndj_sessions_v2' };
+    const STORAGE_KEYS = { SESSION: 'ndj_session_v2', GAMES: 'ndj_games_v2', WILDCARDS: 'ndj_wildcards_v2', CUSTOM_SESSIONS: 'ndj_custom_sessions_v2', SESSIONS: 'ndj_sessions_v2', ROSTERS: 'ndj_rosters_v2', HIDDEN_CARDS: 'ndj_hidden_cards_v2' };
     const SESSION_ICONS = ['🎯', '👨‍👩‍👧‍👦', '🔥', '🍽️', '🕵️', '🎵', '⚡', '🏆', '⭐', '🎉', '🎲', '🍻'];
     const PRESET_SESSIONS = [
       {
@@ -826,7 +943,9 @@
       secretSession: null, multiTeamPoints: [], undoStack: [], turnBurstCount: 0,
       soundEnabled: true, scoreHistory: [], editingGameId: null,
       creatorTempItems: [], lastFocusedCreatorInput: { idx: 0, field: 'main' }, currentResolvedCard: null,
-      activeSession: null, sessions: [], editingSessionId: null, customSessionDraftIds: [], customSessionIcon: '⭐', sessionsModalTab: 'presets', openedSessionEditorFromLive: false
+      activeSession: null, sessions: [], editingSessionId: null, customSessionDraftIds: [], customSessionIcon: '⭐', sessionsModalTab: 'presets', openedSessionEditorFromLive: false,
+      darkMode: false, phoneOnlyFilter: false, savedRosters: [], hiddenCards: {}, gameCardsPlayed: 0,
+      activeToolTab: 'coin', diceMode: 'd6', toolLastResult: null, toolPlayerBag: []
     };
 
     function escapeHtml(t) { if (!t) return ''; const d = document.createElement('div'); d.textContent = String(t); return d.innerHTML; }
@@ -850,7 +969,7 @@
           activeTab: state.activeTab, toneFilter: state.toneFilter, participants: state.participants,
           teamCount: state.teamCount, teams: state.teams, activeGameId: state.activeGameId,
           currentTurnIndex: state.currentTurnIndex, scoreHistory: state.scoreHistory.slice(0, 100),
-          soundEnabled: state.soundEnabled, activeSession: state.activeSession
+          soundEnabled: state.soundEnabled, darkMode: state.darkMode, activeSession: state.activeSession
         }));
       } catch (e) {}
     }
@@ -877,6 +996,7 @@
         state.currentTurnIndex = Math.max(0, Math.min(state.teams.length - 1, parseInt(s.currentTurnIndex, 10) || 0));
         if (Array.isArray(s.scoreHistory)) state.scoreHistory = s.scoreHistory;
         if (typeof s.soundEnabled === 'boolean') state.soundEnabled = s.soundEnabled;
+        if (typeof s.darkMode === 'boolean') state.darkMode = s.darkMode;
         if (['equipos', 'juegos', 'jugar'].includes(s.activeTab)) state.activeTab = s.activeTab;
         if (s.activeSession && Array.isArray(s.activeSession.gameIds)) {
           const validIds = s.activeSession.gameIds.filter(gid => state.games.some(g => g.id === gid));
@@ -960,15 +1080,17 @@
     }
 
     window.onload = function() {
-      loadWildcards(); loadGames(); loadCustomSessions();
+      loadWildcards(); loadGames(); loadCustomSessions(); loadSavedRosters(); loadHiddenCards();
       if (!loadSession()) { initTeams(2, false); saveSession(); }
+      applyDarkModeUI();
       if (!state.activeGameId && state.games[0]) state.activeGameId = state.games[0].id;
       document.getElementById('sound-icon').textContent = state.soundEnabled ? '🔊' : '🔇';
       document.getElementById('sound-label').textContent = state.soundEnabled ? 'Sonido' : 'Silencio';
       document.getElementById('var-log-count').textContent = String(state.scoreHistory.length);
       updateTeamCountButtons(); renderFamilyFilters(); updateToneButtons();
       renderParticipants(); renderTeams(); renderGamesList(); populateLiveGameSelector();
-      renderSessionUI(); selectLiveGame(state.activeGameId, false); switchTab(state.activeTab || 'equipos');
+      renderSavedRosters(); renderSessionUI(); selectLiveGame(state.activeGameId, false); switchTab(state.activeTab || 'equipos');
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') syncWakeLock(); });
       if (!window.CATALOGO_JUEGOS) showToast('Falta subir catalogo.js en el repositorio', '⚠️');
       if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(() => {});
     };
@@ -980,14 +1102,16 @@
         sec.classList.toggle('hidden', !on);
         btn.className = `nav-btn py-2 px-2 rounded-2xl flex flex-col items-center justify-center gap-0.5 transition font-display font-bold text-xs sm:text-sm ${on ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-500 hover:bg-slate-100'}`;
       });
-      renderSessionUI(); if (tab === 'jugar') { renderLiveTurn(); renderCurrentCard(true); renderLiveScoreboard(); }
+      renderSessionUI(); syncWakeLock(); if (tab === 'jugar') { renderLiveTurn(); renderCurrentCard(true); renderLiveScoreboard(); }
     }
 
     function getFilteredItemsForGame(game) {
       const items = Array.isArray(game?.items) ? game.items : [];
-      if (state.toneFilter === 'mixto') return items;
-      if (state.toneFilter === 'adulto') return items.filter(it => it.tone === 'adulto');
-      return items.filter(it => it.tone !== 'adulto');
+      const hiddenSet = new Set(state.hiddenCards[game?.id] || []);
+      const visible = hiddenSet.size ? items.filter(it => !hiddenSet.has(it.main)) : items;
+      if (state.toneFilter === 'mixto') return visible;
+      if (state.toneFilter === 'adulto') return visible.filter(it => it.tone === 'adulto');
+      return visible.filter(it => it.tone !== 'adulto');
     }
 
     function setToneFilter(tone) {
@@ -1274,7 +1398,7 @@
       liveBar.classList.remove('hidden');
       noBar.classList.add('hidden');
       const isLast = s.currentIdx >= s.gameIds.length - 1;
-      document.getElementById('live-session-step-label').textContent = `🎯 Sesión activa · Juego ${s.currentIdx + 1} de ${s.gameIds.length}`;
+      document.getElementById('live-session-step-label').textContent = `🎯 Sesión · Juego ${s.currentIdx + 1}/${s.gameIds.length} · ${state.gameCardsPlayed} jugada${state.gameCardsPlayed === 1 ? '' : 's'} aquí`;
       document.getElementById('live-session-title').textContent = `${s.icon || '🎯'} ${s.title}`;
       const nextBtn = document.getElementById('btn-session-next');
       nextBtn.textContent = isLast ? '🏆 Ir al Podio' : 'Siguiente juego ➡️';
@@ -1777,9 +1901,28 @@
     function getTypeMeta(t) {
       return { trivia: { i: '❓', l: 'Trivia', c: 'bg-indigo-100 text-indigo-700' }, cards: { i: '🎭', l: 'Tarjetas', c: 'bg-amber-100 text-amber-800' }, taboo: { i: '🚫', l: 'Tabú', c: 'bg-rose-100 text-rose-700' }, challenge: { i: '⚡', l: 'Desafío', c: 'bg-emerald-100 text-emerald-700' } }[t] || { i: '❓', l: 'Trivia', c: 'bg-indigo-100 text-indigo-700' };
     }
+    function isPhoneOnlyGame(g) {
+      if (!g) return false;
+      const guide = g.guide || DEFAULT_GAMES.find(d => d.id === g.id)?.guide;
+      const mat = String(guide?.mat || '').trim().toLowerCase();
+      if (!mat) return true;
+      return mat.startsWith('solo este celular') && !mat.includes('objeto');
+    }
+    function togglePhoneOnlyFilter() {
+      state.phoneOnlyFilter = !state.phoneOnlyFilter;
+      const b = document.getElementById('btn-phone-only-filter');
+      if (b) {
+        b.className = state.phoneOnlyFilter
+          ? 'px-3 py-2.5 rounded-2xl bg-indigo-600 text-white font-display font-bold text-xs whitespace-nowrap shrink-0 shadow-sm ring-2 ring-indigo-300 active:scale-95 transition'
+          : 'px-3 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 font-display font-bold text-xs whitespace-nowrap shrink-0 active:scale-95 transition';
+      }
+      renderGamesList();
+      playBeep(state.phoneOnlyFilter ? 700 : 460, .06);
+      showToast(state.phoneOnlyFilter ? '📱 Mostrando solo juegos sin materiales' : 'Mostrando todos los juegos', '📱');
+    }
     function getVisibleGamesInLibrary() {
       const q = (document.getElementById('input-search-game')?.value || '').trim().toLowerCase();
-      return state.games.filter(g => (state.familyFilter === 'todas' || g.family === state.familyFilter) && (!q || g.title.toLowerCase().includes(q) || (g.rule || '').toLowerCase().includes(q)) && getFilteredItemsForGame(g).length > 0);
+      return state.games.filter(g => (state.familyFilter === 'todas' || g.family === state.familyFilter) && (!state.phoneOnlyFilter || isPhoneOnlyGame(g)) && (!q || g.title.toLowerCase().includes(q) || (g.rule || '').toLowerCase().includes(q)) && getFilteredItemsForGame(g).length > 0);
     }
     function renderGamesList() {
       const list = document.getElementById('games-list'), visible = getVisibleGamesInLibrary();
@@ -1828,7 +1971,7 @@
     function exportBackupJson() {
       try {
         const now = new Date(), fn = `noche_de_juegos_v2_${now.toISOString().slice(0,10)}.json`;
-        const blob = new Blob([JSON.stringify({ app: 'Noche de Juegos', version: APP_VERSION, exportedAt: now.toISOString(), games: state.games, wildcardPools, sessions: state.sessions }, null, 2)], { type: 'application/json' });
+        const blob = new Blob([JSON.stringify({ app: 'Noche de Juegos', version: APP_VERSION, exportedAt: now.toISOString(), games: state.games, wildcardPools, sessions: state.sessions, savedRosters: state.savedRosters, hiddenCards: state.hiddenCards }, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob), a = document.createElement('a');
         a.href = url; a.download = fn; document.body.appendChild(a); a.click(); document.body.removeChild(a);
         setTimeout(() => URL.revokeObjectURL(url), 1000);
@@ -1880,6 +2023,18 @@
               sCnt = cleanS.length; saveAllSessions();
             }
           }
+          if (Array.isArray(p.savedRosters)) {
+            const cleanR = p.savedRosters.filter(x => x && x.name && Array.isArray(x.participants));
+            if (cleanR.length) {
+              const rIds = new Set(cleanR.map(x => x.id));
+              state.savedRosters = [...cleanR, ...state.savedRosters.filter(x => !rIds.has(x.id))];
+              saveRostersToStorage(); renderSavedRosters();
+            }
+          }
+          if (p.hiddenCards && typeof p.hiddenCards === 'object') {
+            state.hiddenCards = { ...state.hiddenCards, ...p.hiddenCards };
+            saveHiddenCards();
+          }
           if (!gCnt && !pCnt && !sCnt) throw new Error('empty');
           renderGamesList(); populateLiveGameSelector(); renderSessionUI(); selectLiveGame(state.games[0].id, false);
           playSuccessSound(); showToast(`Importado: ${gCnt} juegos, ${pCnt} listas${sCnt ? `, ${sCnt} sesiones` : ''}`, '📥');
@@ -1915,7 +2070,7 @@
       saveSession();
       const g = getActiveGame(); if (!g) return;
       const sel = document.getElementById('live-game-select'); if (sel) sel.value = id;
-      pauseTimer(); state.doublePoints = false; state.turnBurstCount = 0; updateDoubleBtn();
+      pauseTimer(); state.doublePoints = false; state.turnBurstCount = 0; state.gameCardsPlayed = 0; updateDoubleBtn();
       state.bombMode = g.mode === 'bomb'; updateBombBtn();
       state.timerSeconds = g.time; state.timerRemaining = g.time; updateTimerUI();
       state.strikes = [false, false, false]; renderStrikes();
@@ -2032,7 +2187,7 @@
       }
 
       const item = items[state.currentCardIndex], totalDeck = g.mode === 'phases3' ? state.phaseSubDeck.length : items.length;
-      document.getElementById('card-counter').textContent = `${state.deckDrawnCount}/${totalDeck} · Quedan ${state.deckQueue.length}`;
+      document.getElementById('card-counter').textContent = `${state.gameCardsPlayed > 0 ? `${state.gameCardsPlayed} jugadas · ` : ''}${state.deckDrawnCount}/${totalDeck}`;
       if (!preserve || !state.currentResolvedCard) {
         state.currentResolvedCard = resolveCardContent(item.main, item.extra);
       }
@@ -2322,11 +2477,11 @@
       applyScoreBatch(entries);
       playSuccessSound();
       closeModal('modal-multi-score');
-      state.turnBurstCount = 0;
+      state.turnBurstCount = 0; state.gameCardsPlayed++;
       state.tappleUsed = []; renderTappleGrid();
       drawNextCard(state.currentCardIndex);
       renderCurrentCard(false);
-      renderLiveScoreboard();
+      renderLiveScoreboard(); renderSessionUI();
       resetStrikes();
       resetTimer();
       showToast(`Puntos repartidos a ${entries.length} equipo(s)`, '🏆');
@@ -2341,7 +2496,7 @@
       document.getElementById('turn-team-pills').innerHTML = state.teams.map((tm, i) => {
         const tmTh = TEAM_THEMES[tm.themeIndex], on = i === state.currentTurnIndex;
         return `<button onclick="setActiveTurnTeam(${i})" class="px-2.5 py-1 rounded-xl font-display font-bold text-xs transition ${on ? `${tmTh.badge} text-white ring-2 ring-offset-1 ring-slate-400` : `${tmTh.bg} ${tmTh.text} border ${tmTh.border} opacity-75 hover:opacity-100`}">${i + 1}. ${escapeHtml(tm.name)}${on ? ' 🎯' : ''}</button>`;
-      }).join('');
+      }).join('') + `<button type="button" onclick="pickRandomStartTeam()" class="ml-auto px-2.5 py-1 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-950 font-display font-bold text-xs active:scale-95 transition" title="Sortear equipo al azar">🎲 Sortear</button>`;
     }
     function setActiveTurnTeam(idx) {
       if (idx < 0 || idx >= state.teams.length) return;
@@ -2383,7 +2538,7 @@
       getAudioCtx();
       if (state.bombMode) {
         state.bombExplodeAt = 15 + Math.floor(Math.random() * 41); state.bombElapsed = 0;
-        state.timerRunning = true; updateTimerBtn(); updateTimerUI();
+        state.timerRunning = true; updateTimerBtn(); syncWakeLock(); updateTimerUI();
         state.timerInterval = setInterval(() => {
           state.bombElapsed++;
           playBeep(state.bombElapsed >= state.bombExplodeAt - 6 ? 880 : 620, 0.05, 'square');
@@ -2398,14 +2553,14 @@
         return;
       }
       if (state.timerRemaining <= 0) state.timerRemaining = state.timerSeconds;
-      state.timerRunning = true; updateTimerBtn();
+      state.timerRunning = true; updateTimerBtn(); syncWakeLock();
       state.timerInterval = setInterval(() => {
         state.timerRemaining--; updateTimerUI();
         if (state.timerRemaining <= 5 && state.timerRemaining > 0) playBeep(760, .09);
         if (state.timerRemaining <= 0) { pauseTimer(); playAlarmSound(); showToast('⏰ ¡Tiempo!', '⏰'); }
       }, 1000);
     }
-    function pauseTimer() { state.timerRunning = false; clearInterval(state.timerInterval); updateTimerBtn(); }
+    function pauseTimer() { state.timerRunning = false; clearInterval(state.timerInterval); updateTimerBtn(); syncWakeLock(); }
     function resetTimer() { pauseTimer(); const g = getActiveGame(); state.timerSeconds = g?.time || 30; state.timerRemaining = state.timerSeconds; updateTimerUI(); }
     function updateTimerBtn() {
       const b = document.getElementById('btn-timer-toggle');
@@ -2433,17 +2588,17 @@
       else { d.className = 'font-display text-4xl sm:text-6xl font-bold text-slate-800 tabular-nums'; bar.className = 'h-full bg-emerald-500 rounded-full'; }
     }
 
-    function skipCard() { drawNextCard(state.currentCardIndex); renderCurrentCard(false); renderLiveScoreboard(); resetStrikes(); playBeep(400, .07); }
+    function skipCard() { state.gameCardsPlayed++; drawNextCard(state.currentCardIndex); renderCurrentCard(false); renderLiveScoreboard(); renderSessionUI(); resetStrikes(); playBeep(400, .07); }
 
     function scoreBurstCard(pts) {
       const g = getActiveGame(), mult = state.doublePoints ? 2 : 1;
       const val = pts || (g.points * mult);
       applyScoreBatch([{ idx: state.currentTurnIndex, delta: val, reason: `Acierto${mult > 1 ? ' (×2)' : ''} en ${g.title}` }]);
-      state.turnBurstCount++;
+      state.turnBurstCount++; state.gameCardsPlayed++;
       playSuccessSound();
       drawNextCard(state.currentCardIndex);
       renderCurrentCard(false);
-      renderLiveScoreboard();
+      renderLiveScoreboard(); renderSessionUI();
       resetStrikes();
       showToast(`${state.teams[state.currentTurnIndex]?.name || 'Equipo'}: +${val} pt (llevan ${state.turnBurstCount})`, '⚡');
     }
@@ -2507,11 +2662,11 @@
     }
 
     function finishContinuousCard() {
-      state.turnBurstCount = 0;
+      state.turnBurstCount = 0; state.gameCardsPlayed++;
       state.tappleUsed = []; renderTappleGrid();
       drawNextCard(state.currentCardIndex);
       renderCurrentCard(false);
-      renderLiveScoreboard();
+      renderLiveScoreboard(); renderSessionUI();
       resetStrikes();
       resetTimer();
       playBeep(640, .08, 'triangle');
@@ -2536,12 +2691,12 @@
       applyScoreBatch([{ idx: curIdx, delta: pts, reason: `Ronda${wasDouble ? ' (×2)' : ''} en ${g.title}` }]);
       pts >= (g.points || 2) ? playSuccessSound() : playBeep(587, .12, 'triangle');
       state.currentTurnIndex = (state.currentTurnIndex + 1) % state.teams.length;
-      state.turnBurstCount = 0;
+      state.turnBurstCount = 0; state.gameCardsPlayed++;
       saveSession();
       renderLiveTurn();
       drawNextCard(state.currentCardIndex);
       renderCurrentCard(false);
-      renderLiveScoreboard();
+      renderLiveScoreboard(); renderSessionUI();
       resetTimer();
       resetStrikes();
       const nextName = state.teams[state.currentTurnIndex]?.name || 'Siguiente';
@@ -2554,12 +2709,12 @@
       applyScoreBatch([{ idx: rIdx, delta: pts, reason: `Duelo ganado en ${g.title}` }]);
       playSuccessSound();
       state.currentTurnIndex = (state.currentTurnIndex + 1) % state.teams.length;
-      state.turnBurstCount = 0;
+      state.turnBurstCount = 0; state.gameCardsPlayed++;
       saveSession();
       renderLiveTurn();
       drawNextCard(state.currentCardIndex);
       renderCurrentCard(false);
-      renderLiveScoreboard();
+      renderLiveScoreboard(); renderSessionUI();
       resetTimer();
       showToast(`⚔️ ¡${state.teams[rIdx].name} ganó el duelo (+${pts} pts)!`, '⚔️');
     }
@@ -2671,7 +2826,7 @@
       document.getElementById('new-game-rule').value = g?.rule || '';
       document.getElementById('new-game-flow').value = g ? getGameFlow(g) : 'turn';
       state.creatorTempItems = g ? JSON.parse(JSON.stringify(g.items)) : [{ main: '', extra: '', tone: 'familiar' }];
-      renderCreatorWildcardChips(); renderCreatorItems(); openModal('modal-game-creator');
+      updateCreatorHiddenBanner(); renderCreatorWildcardChips(); renderCreatorItems(); openModal('modal-game-creator');
     }
     function renderCreatorWildcardChips() {
       const pHtml = ['{JUGADOR}', '{JUGADOR_2}', '{JUGADOR_RIVAL}'].map((t, i) => `<button type="button" onclick="insertWildcardTag('${t}')" class="px-2 py-0.5 rounded-lg font-display font-bold text-[11px] ${i === 2 ? 'bg-rose-600 text-white' : 'bg-indigo-600 text-white'}">+ ${t}</button>`).join('');
@@ -2810,6 +2965,401 @@
       openModal('podium-modal'); launchConfetti();
     };
     window.closePodium = function() { closeModal('podium-modal'); stopConfetti(); };
+
+    // ==================== v2.5: MODO OSCURO, WAKE LOCK, SFX, ROSTERS, OCULTAR TARJETA, HERRAMIENTAS Y COPIAR PODIO ====================
+    function toggleDarkMode() {
+      state.darkMode = !state.darkMode;
+      applyDarkModeUI();
+      saveSession();
+      playBeep(state.darkMode ? 440 : 660, .07, 'triangle');
+      showToast(state.darkMode ? '🌙 Modo oscuro activado' : '☀️ Modo claro activado', state.darkMode ? '🌙' : '☀️');
+    }
+    function applyDarkModeUI() {
+      document.body.classList.toggle('dark-mode', Boolean(state.darkMode));
+      const ico = document.getElementById('theme-icon');
+      if (ico) ico.textContent = state.darkMode ? '☀️' : '🌙';
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', state.darkMode ? '#0F172A' : '#4F46E5');
+    }
+
+    let wakeLockSentinel = null;
+    async function syncWakeLock() {
+      const pill = document.getElementById('wakelock-pill');
+      const shouldKeepAwake = state.activeTab === 'jugar' || state.timerRunning;
+      if (!('wakeLock' in navigator)) {
+        if (pill) pill.classList.add('hidden');
+        return;
+      }
+      try {
+        if (shouldKeepAwake) {
+          if (!wakeLockSentinel || wakeLockSentinel.released) {
+            wakeLockSentinel = await navigator.wakeLock.request('screen');
+            wakeLockSentinel.addEventListener('release', () => {
+              if (pill) pill.classList.add('hidden');
+            });
+          }
+          if (pill) pill.classList.remove('hidden');
+        } else {
+          if (wakeLockSentinel && !wakeLockSentinel.released) {
+            await wakeLockSentinel.release();
+          }
+          wakeLockSentinel = null;
+          if (pill) pill.classList.add('hidden');
+        }
+      } catch (e) {
+        if (pill) pill.classList.add('hidden');
+      }
+    }
+
+    // --- Efectos de sonido de programa (Web Audio, cero archivos externos) ---
+    function ensureSoundOn() {
+      if (!state.soundEnabled) { showToast('Activa el sonido (🔊) arriba para oír los efectos', '🔇'); return false; }
+      return true;
+    }
+    function playSfxError() {
+      if (!ensureSoundOn()) return;
+      try {
+        const ctx = getAudioCtx(), now = ctx.currentTime;
+        [145, 152].forEach(freq => {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'sawtooth';
+          o.frequency.setValueAtTime(freq, now);
+          o.frequency.linearRampToValueAtTime(freq * 0.88, now + 0.48);
+          g.gain.setValueAtTime(0.18, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(now); o.stop(now + 0.52);
+        });
+      } catch (e) {}
+    }
+    function playSfxDrumroll() {
+      if (!ensureSoundOn()) return;
+      try {
+        const ctx = getAudioCtx(), now = ctx.currentTime;
+        const hits = 18;
+        for (let i = 0; i < hits; i++) {
+          const t = now + i * 0.075;
+          const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.05), ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let j = 0; j < data.length; j++) data[j] = (Math.random() * 2 - 1) * Math.exp(-j / (data.length * 0.35));
+          const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+          src.buffer = buf; f.type = 'bandpass'; f.frequency.value = 950 + i * 35;
+          g.gain.setValueAtTime(0.14 + (i / hits) * 0.24, t);
+          src.connect(f); f.connect(g); g.connect(ctx.destination);
+          src.start(t);
+        }
+        // Remate final brillante
+        const endT = now + hits * 0.075 + 0.03;
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'triangle'; o.frequency.setValueAtTime(220, endT); o.frequency.exponentialRampToValueAtTime(95, endT + 0.25);
+        g.gain.setValueAtTime(0.35, endT); g.gain.exponentialRampToValueAtTime(0.001, endT + 0.32);
+        o.connect(g); g.connect(ctx.destination); o.start(endT); o.stop(endT + 0.34);
+      } catch (e) {}
+    }
+    function playSfxApplause() {
+      if (!ensureSoundOn()) return;
+      try {
+        const ctx = getAudioCtx(), now = ctx.currentTime;
+        // Fanfarria breve + palmas sintetizadas
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+          const t = now + idx * 0.09, o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'triangle'; o.frequency.setValueAtTime(freq, t);
+          g.gain.setValueAtTime(0.2, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+          o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.3);
+        });
+        for (let i = 0; i < 16; i++) {
+          const t = now + 0.12 + Math.random() * 1.15;
+          const len = Math.floor(ctx.sampleRate * 0.06);
+          const buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+          for (let j = 0; j < len; j++) d[j] = (Math.random() * 2 - 1) * Math.exp(-j / (len * 0.3));
+          const src = ctx.createBufferSource(), flt = ctx.createBiquadFilter(), g = ctx.createGain();
+          src.buffer = buf; flt.type = 'bandpass'; flt.frequency.value = 1200 + Math.random() * 900;
+          g.gain.setValueAtTime(0.16, t);
+          src.connect(flt); flt.connect(g); g.connect(ctx.destination); src.start(t);
+        }
+      } catch (e) {}
+    }
+    function playSfxSuspense() {
+      if (!ensureSoundOn()) return;
+      try {
+        const ctx = getAudioCtx(), now = ctx.currentTime;
+        [220, 261.63, 311.13, 369.99].forEach((freq, idx) => {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(freq, now + idx * 0.12);
+          o.frequency.linearRampToValueAtTime(freq * 1.06, now + 1.35);
+          g.gain.setValueAtTime(0.001, now + idx * 0.12);
+          g.gain.linearRampToValueAtTime(0.11, now + 0.9);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 1.4);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(now + idx * 0.12); o.stop(now + 1.45);
+        });
+      } catch (e) {}
+    }
+
+    // --- Listas guardadas de participantes (Rosters) ---
+    function loadSavedRosters() {
+      try {
+        const r = JSON.parse(localStorage.getItem(STORAGE_KEYS.ROSTERS) || 'null');
+        state.savedRosters = Array.isArray(r) ? r.filter(x => x && x.name && Array.isArray(x.participants)) : [];
+      } catch (e) { state.savedRosters = []; }
+    }
+    function saveRostersToStorage() {
+      try { localStorage.setItem(STORAGE_KEYS.ROSTERS, JSON.stringify(state.savedRosters)); } catch (e) {}
+    }
+    function toggleSaveRosterForm(force = null) {
+      const f = document.getElementById('save-roster-form');
+      if (!f) return;
+      const show = force !== null ? force : f.classList.contains('hidden');
+      f.classList.toggle('hidden', !show);
+      if (show) {
+        const inp = document.getElementById('input-roster-name');
+        inp.value = '';
+        setTimeout(() => inp.focus(), 50);
+      }
+    }
+    function saveCurrentRoster() {
+      if (!state.participants.length) { showToast('Agrega participantes antes de guardar', '⚠️'); return; }
+      const inp = document.getElementById('input-roster-name');
+      const name = (inp?.value || '').trim();
+      if (!name) { showToast('Ponle un nombre al grupo (ej: Familia)', '⚠️'); return; }
+      const existingIdx = state.savedRosters.findIndex(r => r.name.toLowerCase() === name.toLowerCase());
+      const obj = {
+        id: existingIdx !== -1 ? state.savedRosters[existingIdx].id : `roster-${Date.now()}`,
+        name,
+        participants: [...state.participants],
+        teamCount: state.teamCount,
+        teams: state.teams.map(t => ({ name: t.name, members: [...t.members] }))
+      };
+      if (existingIdx !== -1) state.savedRosters[existingIdx] = obj;
+      else state.savedRosters.unshift(obj);
+      saveRostersToStorage();
+      toggleSaveRosterForm(false);
+      renderSavedRosters();
+      playSuccessSound();
+      showToast(`Grupo "${name}" guardado (${obj.participants.length} personas)`, '💾');
+    }
+    function loadSavedRoster(rosterId) {
+      const r = state.savedRosters.find(x => x.id === rosterId);
+      if (!r) return;
+      state.participants = [...r.participants];
+      const cnt = Math.max(2, Math.min(6, parseInt(r.teamCount, 10) || 2));
+      state.teamCount = cnt;
+      state.teams = Array.from({ length: cnt }, (_, i) => {
+        const rt = r.teams?.[i], th = TEAM_THEMES[i % TEAM_THEMES.length];
+        return {
+          id: `team-${i}`,
+          name: rt?.name?.trim() || th.name,
+          themeIndex: i % TEAM_THEMES.length,
+          members: Array.isArray(rt?.members) ? rt.members.filter(m => state.participants.includes(m)) : [],
+          score: state.teams[i]?.score || 0
+        };
+      });
+      teamPlayerPools = {}; rivalPlayerPools = {}; state.toolPlayerBag = [];
+      if (state.currentTurnIndex >= state.teams.length) state.currentTurnIndex = 0;
+      updateTeamCountButtons(); saveSession(); renderParticipants(); renderTeams(); renderLiveTurn(); renderLiveScoreboard();
+      playSuccessSound();
+      showToast(`Cargado: ${r.name} (${r.participants.length} personas)`, '👥');
+    }
+    function deleteSavedRoster(rosterId) {
+      state.savedRosters = state.savedRosters.filter(x => x.id !== rosterId);
+      saveRostersToStorage();
+      renderSavedRosters();
+      showToast('Grupo eliminado', '🗑️');
+    }
+    function renderSavedRosters() {
+      const bar = document.getElementById('saved-rosters-bar');
+      if (!bar) return;
+      if (!state.savedRosters.length) { bar.classList.add('hidden'); bar.classList.remove('flex'); return; }
+      bar.classList.remove('hidden'); bar.classList.add('flex');
+      bar.innerHTML = `<span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mr-1">📂 Guardados:</span>` +
+        state.savedRosters.map(r => `<span class="inline-flex items-center rounded-xl bg-white border border-indigo-200 overflow-hidden shadow-2xs">
+          <button type="button" onclick="loadSavedRoster('${r.id}')" class="px-2.5 py-1 text-xs font-display font-bold text-indigo-800 hover:bg-indigo-50 transition">${escapeHtml(r.name)} (${r.participants.length})</button>
+          <button type="button" onclick="deleteSavedRoster('${r.id}')" class="px-1.5 py-1 text-[11px] text-slate-400 hover:text-rose-600 hover:bg-rose-50 font-bold" title="Borrar grupo">✕</button>
+        </span>`).join('');
+    }
+
+    // --- Sortear quién parte ---
+    function pickRandomStartTeam() {
+      if (!state.teams.length) return;
+      let next = Math.floor(Math.random() * state.teams.length);
+      if (state.teams.length > 1 && next === state.currentTurnIndex) {
+        next = (next + 1 + Math.floor(Math.random() * (state.teams.length - 1))) % state.teams.length;
+      }
+      state.currentTurnIndex = next;
+      state.turnBurstCount = 0;
+      saveSession(); renderLiveTurn(); renderCurrentCard(true); renderLiveScoreboard();
+      playSuccessSound();
+      showToast(`🎲 ¡Parte ${state.teams[next].name}!`, '🎲');
+    }
+
+    // --- Ocultar tarjeta al vuelo (👎) y restaurar en Editor ---
+    function loadHiddenCards() {
+      try {
+        const h = JSON.parse(localStorage.getItem(STORAGE_KEYS.HIDDEN_CARDS) || 'null');
+        state.hiddenCards = h && typeof h === 'object' ? h : {};
+      } catch (e) { state.hiddenCards = {}; }
+    }
+    function saveHiddenCards() {
+      try { localStorage.setItem(STORAGE_KEYS.HIDDEN_CARDS, JSON.stringify(state.hiddenCards)); } catch (e) {}
+    }
+    function hideCurrentCard() {
+      const g = getActiveGame(), items = getFilteredItemsForGame(g);
+      if (!g || !items.length || state.currentCardIndex < 0 || state.currentCardIndex >= items.length) return;
+      if (items.length <= 1) { showToast('Es la última tarjeta disponible en este filtro', '⚠️'); return; }
+      const item = items[state.currentCardIndex];
+      state.hiddenCards[g.id] = state.hiddenCards[g.id] || [];
+      if (!state.hiddenCards[g.id].includes(item.main)) state.hiddenCards[g.id].push(item.main);
+      saveHiddenCards();
+      const remaining = getFilteredItemsForGame(g);
+      if (g.mode === 'phases3') {
+        state.phaseSubDeck = buildDeck(remaining.length).slice(0, Math.min(24, remaining.length));
+        state.deckQueue = fisherYates(state.phaseSubDeck);
+      } else {
+        state.deckQueue = buildDeck(remaining.length);
+      }
+      state.deckDrawnCount = 0;
+      drawNextCard();
+      renderCurrentCard(false);
+      populateLiveGameSelector();
+      renderGamesList();
+      playBeep(360, .09, 'triangle');
+      showToast('Tarjeta descartada (restaurable en ✏️ Editar)', '👎');
+    }
+    function updateCreatorHiddenBanner() {
+      const ban = document.getElementById('creator-hidden-cards-banner');
+      if (!ban) return;
+      const cnt = state.editingGameId ? (state.hiddenCards[state.editingGameId]?.length || 0) : 0;
+      ban.classList.toggle('hidden', cnt === 0);
+      if (cnt > 0) {
+        document.getElementById('creator-hidden-cards-text').textContent = `👎 ${cnt} tarjeta${cnt === 1 ? '' : 's'} oculta${cnt === 1 ? '' : 's'} en este juego`;
+      }
+    }
+    function restoreHiddenCardsForEditingGame() {
+      if (!state.editingGameId) return;
+      delete state.hiddenCards[state.editingGameId];
+      saveHiddenCards();
+      updateCreatorHiddenBanner();
+      populateLiveGameSelector();
+      renderGamesList();
+      if (state.activeGameId === state.editingGameId) selectLiveGame(state.activeGameId, false);
+      playSuccessSound();
+      showToast('Tarjetas ocultas restauradas', '↺');
+    }
+
+    // --- Comodín de Mesa (Moneda / Dado / Jugador al azar) ---
+    function openToolsModal(tab = null) {
+      if (tab) state.activeToolTab = tab;
+      switchToolTab(state.activeToolTab || 'coin');
+      openModal('modal-tools');
+    }
+    function switchToolTab(tab) {
+      state.activeToolTab = tab;
+      state.toolLastResult = null;
+      ['coin', 'dice', 'player'].forEach(t => {
+        const b = document.getElementById(`tool-tab-${t}`), on = t === tab;
+        if (b) b.className = `py-2 rounded-xl font-display font-bold text-xs transition ${on ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-600 hover:bg-slate-200'}`;
+      });
+      renderToolBody();
+    }
+    function setToolDiceMode(m) {
+      state.diceMode = m;
+      state.toolLastResult = null;
+      renderToolBody();
+      playBeep(560, .05);
+    }
+    function runActiveTool() {
+      const t = state.activeToolTab;
+      if (t === 'coin') {
+        const res = Math.random() < 0.5 ? { icon: '👑', label: '¡CARA!', sub: 'Moneda lanzada' } : { icon: '🪙', label: '¡SELLO!', sub: 'Moneda lanzada' };
+        state.toolLastResult = res;
+        playBeep(740, .08, 'triangle'); setTimeout(() => playBeep(980, .12, 'triangle'), 90);
+      } else if (t === 'dice') {
+        const m = state.diceMode;
+        if (m === '2d6') {
+          const a = Math.floor(Math.random() * 6) + 1, b = Math.floor(Math.random() * 6) + 1;
+          state.toolLastResult = { icon: '🎲🎲', label: String(a + b), sub: `Dados: ${a} + ${b}` };
+        } else {
+          const max = m === 'd20' ? 20 : (m === 'd10' ? 10 : 6);
+          const v = Math.floor(Math.random() * max) + 1;
+          state.toolLastResult = { icon: '🎲', label: String(v), sub: `Dado de ${max} caras${m === 'd20' && v === 20 ? ' · ¡Crítico!' : ''}` };
+        }
+        playBeep(500, .06, 'triangle'); setTimeout(() => playBeep(680, .1, 'triangle'), 80);
+      } else if (t === 'player') {
+        if (!state.participants.length) { showToast('No hay participantes cargados', '⚠️'); return; }
+        state.toolPlayerBag = state.toolPlayerBag.filter(p => state.participants.includes(p));
+        if (!state.toolPlayerBag.length) state.toolPlayerBag = fisherYates(state.participants);
+        const picked = state.toolPlayerBag.pop();
+        const tIdx = getParticipantTeamIndex(picked);
+        const teamLabel = tIdx !== -1 && state.teams[tIdx] ? state.teams[tIdx].name : 'Sin equipo';
+        state.toolLastResult = { icon: '🎯', label: picked, sub: `${teamLabel} · Quedan ${state.toolPlayerBag.length} sin salir` };
+        playSuccessSound();
+      }
+      renderToolBody();
+    }
+    function renderToolBody() {
+      const body = document.getElementById('tool-body');
+      if (!body) return;
+      const t = state.activeToolTab, r = state.toolLastResult;
+      const diceSelector = t === 'dice' ? `<div class="flex justify-center gap-1.5">${['d6', '2d6', 'd10', 'd20'].map(m => `<button type="button" onclick="setToolDiceMode('${m}')" class="px-3 py-1 rounded-xl font-display font-bold text-xs transition ${state.diceMode === m ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${m.toUpperCase()}</button>`).join('')}</div>` : '';
+      const btnText = t === 'coin' ? '🪙 Lanzar moneda' : (t === 'dice' ? `🎲 Tirar ${state.diceMode.toUpperCase()}` : '👤 Elegir persona al azar');
+      const placeholder = t === 'coin' ? { icon: '🪙', label: '¿Cara o Sello?', sub: 'Toca el botón para lanzar' }
+        : (t === 'dice' ? { icon: '🎲', label: state.diceMode.toUpperCase(), sub: 'Toca el botón para tirar' }
+        : { icon: '👤', label: `${state.participants.length} personas`, sub: 'Sin repetir hasta dar la vuelta' });
+      const cur = r || placeholder;
+      body.innerHTML = `
+        ${diceSelector}
+        <div class="p-6 rounded-3xl bg-indigo-50 border-2 border-indigo-200 space-y-1.5 animate-pop">
+          <div class="text-4xl">${cur.icon}</div>
+          <div class="font-display text-3xl sm:text-4xl font-bold text-indigo-950">${escapeHtml(cur.label)}</div>
+          <p class="text-xs font-semibold text-indigo-700">${escapeHtml(cur.sub)}</p>
+        </div>
+        <button type="button" onclick="runActiveTool()" class="w-full py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-display font-bold text-base shadow-md transition">${btnText}</button>
+      `;
+    }
+
+    // --- Copiar resumen del Podio para WhatsApp ---
+    function copyPodiumSummary() {
+      const sorted = [...state.teams].sort((a, b) => (b.score || 0) - (a.score || 0));
+      const ranks = sorted.map((t, i) => i === 0 ? 1 : (t.score === sorted[i - 1].score ? 0 : i + 1));
+      for (let i = 1; i < ranks.length; i++) if (ranks[i] === 0) ranks[i] = ranks[i - 1];
+      const medals = { 1: '🥇', 2: '🥈', 3: '🥉' };
+
+      const lines = ['🏆 *Noche de Juegos — Resultados Finales*'];
+      if (state.activeSession?.title) lines.push(`🎯 Sesión: ${state.activeSession.title}`);
+      lines.push('');
+      sorted.forEach((t, i) => {
+        const m = medals[ranks[i]] || `#${ranks[i]}`;
+        const members = t.members.length ? ` (${t.members.join(', ')})` : '';
+        lines.push(`${m} *${t.name}* — ${t.score} pts${members}`);
+      });
+
+      const varHighlights = state.scoreHistory.filter(h => String(h.reason || '').startsWith('VAR:')).slice(0, 3);
+      if (varHighlights.length) {
+        lines.push('');
+        lines.push('📺 *Momentos del VAR:*');
+        varHighlights.forEach(v => lines.push(`• ${v.teamName}: ${v.delta >= 0 ? '+' : ''}${v.delta} (${v.reason.replace(/^VAR:\s*/, '')})`));
+      }
+
+      const text = lines.join('
+');
+      const done = () => { playSuccessSound(); showToast('Resumen copiado — ¡pégalo en WhatsApp!', '📋'); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopyText(text, done));
+      } else {
+        fallbackCopyText(text, done);
+      }
+    }
+    function fallbackCopyText(text, onOk) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.focus(); ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        onOk();
+      } catch (e) { showToast('No se pudo copiar automáticamente', '⚠️'); }
+    }
 
     let confettiId = null, confettiP = [];
     function launchConfetti() {
