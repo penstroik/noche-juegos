@@ -1,4 +1,4 @@
-const CACHE_NAME = 'noche-de-juegos-v10';
+const CACHE_NAME = 'noche-de-juegos-v11';
 const ASSETS = ['./', './index.html', './catalogo.js', './manifest.json'];
 
 self.addEventListener('install', (e) => {

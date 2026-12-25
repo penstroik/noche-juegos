@@ -91,7 +91,7 @@
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
             <h1 class="font-display text-lg sm:text-2xl font-bold leading-none truncate">Noche de Juegos</h1>
-            <button onclick="openChangelogModal()" class="px-2 py-0.5 rounded-lg bg-white/20 hover:bg-white/30 active:scale-95 text-[11px] font-display font-bold tracking-wide shrink-0 transition" title="Ver historial de versiones">v2.5.1</button>
+            <button onclick="openChangelogModal()" class="px-2 py-0.5 rounded-lg bg-white/20 hover:bg-white/30 active:scale-95 text-[11px] font-display font-bold tracking-wide shrink-0 transition" title="Ver historial de versiones">v2.6</button>
           </div>
           <p class="text-[11px] sm:text-xs text-indigo-100 font-medium mt-0.5 truncate">40 juegos · Modo noche + SFX</p>
         </div>
@@ -331,6 +331,7 @@
           </div>
           <div class="flex flex-wrap items-center gap-1.5 ml-auto">
             <button id="btn-reroll-wildcard" onclick="rerollCurrentCardWildcards()" class="hidden px-2.5 py-1 rounded-full bg-purple-600 hover:bg-purple-700 active:scale-95 text-white font-display font-bold text-xs shadow-xs">🎲 Nuevo azar</button>
+            <button id="btn-swap-card" onclick="swapCardOnly()" class="px-2 py-1 rounded-full bg-slate-200/80 hover:bg-indigo-100 hover:text-indigo-700 active:scale-95 text-slate-600 font-bold text-xs transition" title="Cambiar solo esta tarjeta (mismo equipo)">⏭️</button>
             <button id="btn-hide-card" onclick="hideCurrentCard()" class="px-2 py-1 rounded-full bg-slate-200/80 hover:bg-rose-100 hover:text-rose-700 active:scale-95 text-slate-600 font-bold text-xs transition" title="Ocultar esta tarjeta para que no vuelva a salir">👎</button>
             <button onclick="reshuffleActiveDeck(true)" class="px-2.5 py-1 rounded-full bg-slate-200/80 hover:bg-slate-300 active:scale-95 text-slate-700 font-display font-bold text-xs">🔀 Rebarajar</button>
             <span id="card-counter" class="text-xs font-bold text-slate-500 bg-white/80 px-2.5 py-1 rounded-full border border-slate-200/70">1/10</span>
@@ -551,7 +552,7 @@
       <div class="p-4 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-indigo-50 to-purple-50 rounded-t-3xl">
         <div>
           <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 block">Versión instalada</span>
-          <h3 class="font-display text-lg font-bold text-slate-900">📋 Noche de Juegos v2.5.1</h3>
+          <h3 class="font-display text-lg font-bold text-slate-900">📋 Noche de Juegos v2.6</h3>
         </div>
         <button onclick="closeModal('modal-changelog')" class="w-8 h-8 rounded-full bg-white/80 hover:bg-white font-bold text-slate-600">✕</button>
       </div>
@@ -644,9 +645,10 @@
           <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Flujo de puntaje y tarjetas</label>
           <select id="new-game-flow" class="w-full px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200 font-semibold text-xs">
             <option value="turn">🎯 Turno estándar (1 tarjeta por turno → pasa equipo)</option>
-            <option value="continuous">🔁 Ronda continua (misma categoría fija, +1 por respuesta)</option>
+            <option value="continuous">🔥 Racha por equipo (misma categoría fija, +1 por acierto sin cortar reloj)</option>
+            <option value="elimination">💣 Supervivencia / Eliminación (pasan turno con 0 pts y gana quien sobrevive)</option>
             <option value="rebound">↩️ Turno con rebote (puede pasar misma tarjeta al rival)</option>
-            <option value="burst">⚡ Modo Ráfaga (varias tarjetas en el mismo turno sin cortar reloj)</option>
+            <option value="burst">⚡ Modo Ráfaga (varias tarjetas rápidas en el mismo turno sin cortar reloj)</option>
             <option value="multi">👥 Ganador libre / Reparto simultáneo por equipo</option>
             <option value="background">🤫 Juego de fondo (se reparte en privado y se cobra por VAR)</option>
           </select>
@@ -776,33 +778,44 @@
 
   <script src="./catalogo.js"></script>
   <script>
-    const APP_VERSION = '2.5.1';
+    const APP_VERSION = '2.6';
     const GAME_FLOW_DEFAULTS = {
       'cultura-chupistica': 'continuous',
-      'la-bomba': 'continuous',
-      'ruleta-alfabetica': 'continuous',
       'que-dice-la-gente': 'continuous',
-      'guerra-canciones': 'continuous',
+      'la-bomba': 'elimination',
+      'ruleta-alfabetica': 'elimination',
       'regla-5-segundos': 'rebound',
       'trivia-general': 'rebound',
       'pistas-progresivas': 'rebound',
       'cine-emojis-sinopsis': 'rebound',
+      'guerra-canciones': 'rebound',
       'tabu-clasico': 'burst',
       'times-up': 'burst',
       'mimica-twist': 'burst',
-      'mimica-inversa': 'burst',
       'poesia-neandertal': 'burst',
+      'mimica-inversa': 'turn',
       'el-impostor': 'multi',
       'infiltrado': 'multi',
       'top-ten': 'multi',
       'escala-mental': 'multi',
       'palabras-trampa': 'multi',
       'subasta-pistas': 'multi',
+      'contacto': 'multi',
+      'te-mentiria-yo': 'multi',
       'misiones-secretas': 'background'
     };
     const GROUP_FREE_IDS = new Set(['el-impostor', 'infiltrado', 'top-ten']);
-    const CONTINUOUS_NO_ROTATE_IDS = new Set(['que-dice-la-gente']);
     const APP_CHANGELOG = [
+      {
+        ver: 'v2.6', date: '25 Dic 2026', title: 'Auditoría completa de reglas y puntajes de los 40 juegos',
+        changes: [
+          'Cultura Chupística: ahora es 1 categoría por equipo contra su reloj (+1 por cada respuesta sin cambiar de equipo ni cortar el reloj) y botón "⏭️ Siguiente equipo + categoría" al cerrar.',
+          'La Bomba y Ruleta Alfabética (Tapple): separados como flujo de Supervivencia (pasar turno NO regala puntos en cada palabra; se premia al cerrar con "💥 ¡BOOM! (+2 al resto)" o "🏆 Ganador(es)").',
+          'Mímica Inversa: pasa a 1 escena grupal por turno (+2 pts) para no cambiar de adivinador a mitad de turno.',
+          'Time\'s Up! y Modo Ráfaga: nuevo botón "⏱️ Fin de turno → Siguiente equipo" que devuelve la tarjeta no adivinada al mazo de 24 en Time\'s Up! para que nunca se pierdan personajes.',
+          'Guerra de Canciones pasa a Turno con Rebote/Duelo; Contacto y ¿Te Mentiría Yo? suman acceso directo a ganador rival; "❌ 0 pts" y "👥 Repartir puntos" ahora rotan el turno automáticamente, y el botón "⏭️" arriba cambia tarjeta sin perder turno.'
+        ]
+      },
       {
         ver: 'v2.5.1', date: '24 Dic 2026', title: 'Modo oscuro, Wake Lock, SFX, Rosters y herramientas de show',
         changes: [
@@ -1882,17 +1895,19 @@
     }
     function getGameFlow(g) {
       if (!g) return 'turn';
-      if (['turn', 'continuous', 'rebound', 'burst', 'multi', 'background'].includes(g.flow)) return g.flow;
+      if (['turn', 'continuous', 'elimination', 'rebound', 'burst', 'multi', 'background'].includes(g.flow)) return g.flow;
       if (GAME_FLOW_DEFAULTS[g.id]) return GAME_FLOW_DEFAULTS[g.id];
       if (g.mode === 'secret_missions') return 'background';
       if (g.burst) return 'burst';
       if (g.mode === 'multi') return 'multi';
-      if (g.mode === 'bomb' || g.mode === 'tapple' || g.mode === 'strikes') return 'continuous';
+      if (g.mode === 'bomb' || g.mode === 'tapple') return 'elimination';
+      if (g.mode === 'strikes') return 'continuous';
       return 'turn';
     }
     function getFlowBadge(flow) {
       return {
-        continuous: { l: '🔁 Misma tarjeta', c: 'bg-sky-100 text-sky-900' },
+        continuous: { l: '🔥 +1 por acierto', c: 'bg-sky-100 text-sky-900' },
+        elimination: { l: '💣 Supervivencia', c: 'bg-rose-100 text-rose-900' },
         rebound: { l: '↩️ Con rebote', c: 'bg-teal-100 text-teal-900' },
         burst: { l: '⚡ Ráfaga', c: 'bg-amber-100 text-amber-900' },
         background: { l: '🤫 De fondo', c: 'bg-purple-100 text-purple-900' }
@@ -2254,32 +2269,58 @@
         return;
       }
 
-      if (flow === 'continuous') {
-        const rotateTurn = !CONTINUOUS_NO_ROTATE_IDS.has(g.id);
-        const ptStep = 1 * mult;
-        const streak = state.turnBurstCount > 0 ? ` · ${state.turnBurstCount} acierto${state.turnBurstCount === 1 ? '' : 's'} en esta tarjeta` : '';
-        const isCatGame = g.id === 'cultura-chupistica' || g.id === 'ruleta-alfabetica';
-        const nextLabel = isCatGame ? '🃏 Siguiente categoría' : (g.id === 'que-dice-la-gente' ? '🃏 Siguiente pregunta' : '🃏 Siguiente tarjeta');
-        const mainBtnText = rotateTurn
-          ? `✅ +${ptStep} a ${escapeHtml(teamName)} y pasa turno`
-          : `✅ +${ptStep} acierto a ${escapeHtml(teamName)}`;
-        const passBtn = rotateTurn
-          ? `<button onclick="passTurnSameCard()" class="py-2.5 px-2 rounded-2xl bg-amber-100 hover:bg-amber-200 border border-amber-300 active:scale-95 text-amber-950 font-display font-bold text-xs sm:text-sm">⏭️ Falló / Siguiente</button>`
-          : `<button onclick="openMultiScoreModal('🏆 Repartir puntos / Robo en esta pregunta')" class="py-2.5 px-2 rounded-2xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 active:scale-95 text-indigo-800 font-display font-bold text-xs sm:text-sm">👥 Repartir / Robo</button>`;
-
+      if (flow === 'elimination') {
+        const isBomb = g.mode === 'bomb';
+        const isTapple = g.mode === 'tapple';
+        const winPts = (g.points || 2) * mult;
+        if (isBomb) {
+          box.innerHTML = `
+            <div class="flex items-center justify-between px-1 text-[11px] font-bold text-rose-700">
+              <span>💣 Pasa rápido el turno (sin puntos mientras corre)</span>
+              <span class="text-slate-500 truncate ml-2">Tiene bomba: ${escapeHtml(teamName)}</span>
+            </div>
+            <button onclick="passTurnSameCard()" class="w-full py-3.5 px-4 rounded-2xl bg-amber-400 hover:bg-amber-500 active:scale-[.99] text-amber-950 font-display font-bold text-base shadow-md transition flex items-center justify-center gap-1.5">
+              🔥 ¡Pasó ${escapeHtml(teamName)}! → Siguiente equipo
+            </button>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="awardBombSurvivors(${winPts})" class="py-2.5 px-2 rounded-2xl bg-rose-600 hover:bg-rose-700 active:scale-95 text-white font-display font-bold text-xs sm:text-sm shadow-sm">💥 ¡BOOM! (+${winPts} al resto)</button>
+              <button onclick="openMultiScoreModal('🏆 ¿Qué equipo(s) ganaron esta bomba?')" class="py-2.5 px-2 rounded-2xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 active:scale-95 text-indigo-800 font-display font-bold text-xs sm:text-sm">👥 Repartir puntos</button>
+            </div>`;
+          return;
+        }
+        // Tapple u otro juego de eliminación
         box.innerHTML = `
           <div class="flex items-center justify-between px-1 text-[11px] font-bold text-sky-800">
-            <span>🔁 Misma tarjeta fija${streak}</span>
+            <span>${isTapple ? '🔤 Toca una letra arriba para pasar turno (10s)' : '💣 Pasa el turno hasta que quede 1 ganador'}</span>
             <span class="text-slate-500 truncate ml-2">Turno: ${escapeHtml(teamName)}</span>
           </div>
-          <button onclick="scoreContinuousPoint(${rotateTurn})" class="w-full py-3.5 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-600 active:scale-[.99] text-white font-display font-bold text-sm sm:text-base shadow-md transition flex items-center justify-center gap-1.5">
-            ${mainBtnText}
+          <button onclick="openMultiScoreModal('🏆 ¿Qué equipo(s) ganaron esta categoría?')" class="w-full py-3.5 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-[.99] text-white font-display font-bold text-sm sm:text-base shadow-md transition flex items-center justify-center gap-1.5">
+            🏆 Ganador(es) de la ronda (+1, +2 o +3)
           </button>
           <div class="grid grid-cols-2 gap-2">
-            ${passBtn}
-            <button onclick="finishContinuousCard()" class="py-2.5 px-2 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-white font-display font-bold text-xs sm:text-sm">${nextLabel}</button>
+            <button onclick="passTurnSameCard()" class="py-2.5 px-2 rounded-2xl bg-amber-100 hover:bg-amber-200 border border-amber-300 active:scale-95 text-amber-950 font-display font-bold text-xs sm:text-sm">❌ Falló / Siguiente</button>
+            <button onclick="finishTeamStreakCard()" class="py-2.5 px-2 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-white font-display font-bold text-xs sm:text-sm">🃏 Siguiente categoría</button>
+          </div>`;
+        return;
+      }
+
+      if (flow === 'continuous') {
+        const ptStep = 1 * mult;
+        const streak = state.turnBurstCount > 0 ? ` · Llevan ${state.turnBurstCount} en este turno` : '';
+        const isCatGame = g.id === 'cultura-chupistica';
+        const nextLabel = isCatGame ? '⏭️ Siguiente equipo + categoría' : (g.id === 'que-dice-la-gente' ? '⏭️ Siguiente equipo + pregunta' : '⏭️ Siguiente equipo + tarjeta');
+        box.innerHTML = `
+          <div class="flex items-center justify-between px-1 text-[11px] font-bold text-sky-800">
+            <span>🔥 Misma tarjeta · no corta el reloj${streak}</span>
+            <span class="text-slate-500 truncate ml-2">${escapeHtml(teamName)}</span>
           </div>
-          ${rotateTurn ? `<button onclick="openMultiScoreModal('🏆 Cerrar ronda y premiar ganador(es)')" class="w-full py-2 px-3 rounded-2xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 font-display font-bold text-xs transition flex items-center justify-center gap-1.5">👥 Premiar ganador(es) y cerrar ronda</button>` : ''}`;
+          <button onclick="scoreTeamStreakPoint()" class="w-full py-3.5 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-600 active:scale-[.99] text-white font-display font-bold text-base shadow-md transition flex items-center justify-center gap-1.5">
+            ✅ +${ptStep} acierto a ${escapeHtml(teamName)}
+          </button>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button onclick="finishTeamStreakCard()" class="py-2.5 px-3 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-white font-display font-bold text-xs sm:text-sm">${nextLabel}</button>
+            <button onclick="openMultiScoreModal('🏆 Repartir / Robo en esta tarjeta')" class="py-2.5 px-3 rounded-2xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 active:scale-95 text-indigo-800 font-display font-bold text-xs sm:text-sm">👥 Repartir / Robo rival</button>
+          </div>`;
         return;
       }
 
@@ -2293,21 +2334,29 @@
           <div class="grid grid-cols-3 gap-2">
             <button onclick="skipCard()" class="py-3 px-2 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-display font-bold text-sm flex items-center justify-center gap-1">⏭️ Saltar</button>
             <button onclick="scoreBurstCard(${fullPts})" class="col-span-2 py-3 px-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white font-display font-bold text-base shadow-md flex items-center justify-center gap-1.5">✅ ¡Punto! (+${fullPts})</button>
-          </div>`;
+          </div>
+          <button onclick="endBurstTurn()" class="w-full py-2.5 px-3 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-white font-display font-bold text-xs sm:text-sm transition">⏱️ Fin de turno → Siguiente equipo${g.mode === 'phases3' ? ' (devuelve tarjeta)' : ''}</button>`;
         return;
       }
 
       if (flow === 'multi') {
         const isGroupOnly = GROUP_FREE_IDS.has(g.id);
+        const soloLabel = g.id === 'contacto' ? `🛡️ Resistió ${escapeHtml(teamName)} (+${fullPts})`
+          : (g.id === 'te-mentiria-yo' ? `🤥 Engañó ${escapeHtml(teamName)} (+${fullPts})`
+          : `✅ Solo ${escapeHtml(teamName)} (+${fullPts})`);
+        const multiLabel = isGroupOnly ? 'Elegir ganador(es) de la ronda (1, 2 o 3 pts)'
+          : (g.id === 'contacto' ? 'Adivinó otro equipo / Repartir puntos'
+          : (g.id === 'te-mentiria-yo' ? 'Acertó el rival / Repartir puntos'
+          : 'Repartir puntos de la ronda (1, 2 o 3 pts)'));
         box.innerHTML = `
           <button onclick="openMultiScoreModal('🏆 ¿Qué equipo(s) ganaron esta ronda?')" class="w-full py-3.5 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-[.99] text-white font-display font-bold text-sm sm:text-base shadow-md transition flex items-center justify-center gap-1.5">
-            <span>👥</span><span>${isGroupOnly ? 'Elegir ganador(es) de la ronda (1, 2 o 3 pts)' : 'Repartir puntos de la ronda (1, 2 o 3 pts)'}</span>
+            <span>👥</span><span>${multiLabel}</span>
           </button>
           ${isGroupOnly
-            ? `<button onclick="skipCard()" class="w-full py-2.5 px-3 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-display font-bold text-xs sm:text-sm">⏭️ Siguiente tarjeta (sin puntos)</button>`
+            ? `<button onclick="failCurrentTurn()" class="w-full py-2.5 px-3 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-display font-bold text-xs sm:text-sm">⏭️ Siguiente tarjeta (sin puntos)</button>`
             : `<div class="grid grid-cols-2 gap-2">
-                <button onclick="skipCard()" class="py-2.5 px-2 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-display font-bold text-xs sm:text-sm">⏭️ Saltar tarjeta</button>
-                <button onclick="scoreTurnPoints(${fullPts})" class="py-2.5 px-2 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 font-display font-bold text-xs sm:text-sm truncate">✅ Solo ${escapeHtml(teamName)} (+${fullPts})</button>
+                <button onclick="failCurrentTurn()" class="py-2.5 px-2 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-display font-bold text-xs sm:text-sm">❌ Nadie (0 pts)</button>
+                <button onclick="scoreTurnPoints(${fullPts})" class="py-2.5 px-2 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 font-display font-bold text-xs sm:text-sm truncate">${soloLabel}</button>
               </div>`}`;
         return;
       }
@@ -2340,11 +2389,11 @@
 
       box.innerHTML = `
         <div class="flex items-center justify-between px-1 text-[11px] font-bold text-slate-500">
-          <span>🎯 Para <strong class="text-slate-700">${escapeHtml(teamName)}</strong> (al puntuar pasa turno)</span>
+          <span>🎯 Para <strong class="text-slate-700">${escapeHtml(teamName)}</strong> (al puntuar o fallar pasa turno)</span>
           ${state.doublePoints ? '<span class="text-amber-700">⚡ ×2 activo</span>' : ''}
         </div>
         <div class="grid ${colsClass} gap-2">
-          <button onclick="skipCard()" class="py-3 px-2 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-display font-bold text-xs sm:text-sm flex items-center justify-center gap-1">⏭️ Saltar</button>
+          <button onclick="failCurrentTurn()" class="py-3 px-2 rounded-2xl bg-rose-50 hover:bg-rose-100 border border-rose-200 active:scale-95 text-rose-700 font-display font-bold text-xs sm:text-sm flex items-center justify-center gap-1">❌ 0 pts</button>
           ${levelBtns}
         </div>
         ${secondaryRow}`;
@@ -2477,14 +2526,17 @@
       applyScoreBatch(entries);
       playSuccessSound();
       closeModal('modal-multi-score');
+      state.currentTurnIndex = (state.currentTurnIndex + 1) % state.teams.length;
       state.turnBurstCount = 0; state.gameCardsPlayed++;
       state.tappleUsed = []; renderTappleGrid();
+      saveSession(); renderLiveTurn();
       drawNextCard(state.currentCardIndex);
       renderCurrentCard(false);
       renderLiveScoreboard(); renderSessionUI();
       resetStrikes();
       resetTimer();
-      showToast(`Puntos repartidos a ${entries.length} equipo(s)`, '🏆');
+      const nextName = state.teams[state.currentTurnIndex]?.name || 'Siguiente';
+      showToast(`Puntos repartidos (${entries.length} eq.) → Sigue ${nextName}`, '🏆');
     }
 
     function renderLiveTurn() {
@@ -2513,8 +2565,16 @@
     }
     function nextTurn() {
       const g = getActiveGame(), flow = getGameFlow(g);
-      if (flow === 'continuous') {
+      if (flow === 'elimination') {
         passTurnSameCard();
+        return;
+      }
+      if (flow === 'burst') {
+        endBurstTurn();
+        return;
+      }
+      if (flow === 'continuous') {
+        finishTeamStreakCard();
         return;
       }
       state.currentTurnIndex = (state.currentTurnIndex + 1) % state.teams.length;
@@ -2588,7 +2648,56 @@
       else { d.className = 'font-display text-4xl sm:text-6xl font-bold text-slate-800 tabular-nums'; bar.className = 'h-full bg-emerald-500 rounded-full'; }
     }
 
-    function skipCard() { state.gameCardsPlayed++; drawNextCard(state.currentCardIndex); renderCurrentCard(false); renderLiveScoreboard(); renderSessionUI(); resetStrikes(); playBeep(400, .07); }
+    function returnCurrentCardToPhasesDeck() {
+      const g = getActiveGame();
+      if (g?.mode === 'phases3' && state.currentCardIndex >= 0) {
+        if (!state.deckQueue.includes(state.currentCardIndex)) {
+          state.deckQueue.push(state.currentCardIndex);
+          state.deckQueue = fisherYates(state.deckQueue);
+          state.deckDrawnCount = Math.max(0, state.deckDrawnCount - 1);
+        }
+      }
+    }
+
+    function swapCardOnly() {
+      returnCurrentCardToPhasesDeck();
+      drawNextCard(state.currentCardIndex);
+      renderCurrentCard(false);
+      renderLiveScoreboard();
+      resetStrikes();
+      playBeep(440, .07);
+      showToast('Tarjeta cambiada (mismo equipo)', '⏭️');
+    }
+
+    function skipCard() {
+      const g = getActiveGame();
+      if (g?.mode === 'phases3') {
+        returnCurrentCardToPhasesDeck();
+      } else {
+        state.gameCardsPlayed++;
+      }
+      drawNextCard(state.currentCardIndex);
+      renderCurrentCard(false);
+      renderLiveScoreboard(); renderSessionUI();
+      resetStrikes();
+      playBeep(400, .07);
+    }
+
+    function failCurrentTurn() {
+      const curName = state.teams[state.currentTurnIndex]?.name || 'Equipo';
+      state.currentTurnIndex = (state.currentTurnIndex + 1) % state.teams.length;
+      state.turnBurstCount = 0; state.gameCardsPlayed++;
+      saveSession();
+      renderLiveTurn();
+      drawNextCard(state.currentCardIndex);
+      renderCurrentCard(false);
+      renderLiveScoreboard(); renderSessionUI();
+      resetTimer();
+      resetStrikes();
+      playBeep(300, .12, 'triangle');
+      const nextName = state.teams[state.currentTurnIndex]?.name || 'Siguiente';
+      showToast(`${curName}: 0 pts → Sigue ${nextName}`, '⏭️');
+    }
 
     function scoreBurstCard(pts) {
       const g = getActiveGame(), mult = state.doublePoints ? 2 : 1;
@@ -2603,6 +2712,23 @@
       showToast(`${state.teams[state.currentTurnIndex]?.name || 'Equipo'}: +${val} pt (llevan ${state.turnBurstCount})`, '⚡');
     }
 
+    function endBurstTurn() {
+      const g = getActiveGame();
+      returnCurrentCardToPhasesDeck();
+      state.currentTurnIndex = (state.currentTurnIndex + 1) % state.teams.length;
+      state.turnBurstCount = 0;
+      saveSession();
+      renderLiveTurn();
+      drawNextCard(state.currentCardIndex);
+      renderCurrentCard(false);
+      renderLiveScoreboard(); renderSessionUI();
+      resetTimer();
+      resetStrikes();
+      playBeep(580, .09, 'triangle');
+      const nextName = state.teams[state.currentTurnIndex]?.name || 'Siguiente';
+      showToast(`⏱️ Turno cerrado → Sigue ${nextName}${g?.mode === 'phases3' ? ' (tarjeta devuelta al mazo)' : ''}`, '⏭️');
+    }
+
     function scoreBurstRivalPoint(pts) {
       const rIdx = state.teams.findIndex(t => t.id === state.currentRivalTeamId); if (rIdx === -1) return;
       const g = getActiveGame();
@@ -2614,25 +2740,16 @@
       showToast(`⚔️ Falta: +${pts} pt a ${state.teams[rIdx].name} (el reloj sigue)`, '⚔️');
     }
 
-    function scoreContinuousPoint(rotateTurn = true) {
+    function scoreTeamStreakPoint() {
       const g = getActiveGame(), mult = state.doublePoints ? 2 : 1, pts = 1 * mult;
       const curIdx = state.currentTurnIndex, curName = state.teams[curIdx]?.name || 'Equipo';
       applyScoreBatch([{ idx: curIdx, delta: pts, reason: `Acierto${mult > 1 ? ' (×2)' : ''} en ${g.title}` }]);
       state.turnBurstCount++;
       playSuccessSound();
-      if (rotateTurn) {
-        state.currentTurnIndex = (state.currentTurnIndex + 1) % state.teams.length;
-        if (state.timerRunning && !state.bombMode) {
-          state.timerRemaining = state.timerSeconds;
-          updateTimerUI();
-        }
-      }
       saveSession();
-      renderLiveTurn();
       renderCurrentCard(true);
       renderLiveScoreboard();
-      const nextName = state.teams[state.currentTurnIndex]?.name || 'Siguiente';
-      showToast(rotateTurn ? `${curName} +${pts} → Sigue ${nextName} (misma tarjeta)` : `${curName} +${pts} (llevan ${state.turnBurstCount} en esta tarjeta)`, '✅');
+      showToast(`${curName}: +${pts} (llevan ${state.turnBurstCount} en esta tarjeta)`, '🔥');
     }
 
     function scoreContinuousRivalPoint(pts) {
@@ -2656,21 +2773,47 @@
       renderLiveTurn();
       renderCurrentCard(true);
       renderLiveScoreboard();
-      playBeep(460, .08, 'triangle');
+      playBeep(520, .07, 'triangle');
       const nextName = state.teams[state.currentTurnIndex]?.name || 'Siguiente';
-      showToast(`Turno → ${nextName} (misma tarjeta)`, '⏭️');
+      showToast(`Turno → ${nextName} (misma tarjeta)`, '🔥');
     }
 
-    function finishContinuousCard() {
+    function awardBombSurvivors(pts) {
+      const loserIdx = state.currentTurnIndex;
+      const loserName = state.teams[loserIdx]?.name || 'Equipo';
+      const g = getActiveGame();
+      const entries = [];
+      state.teams.forEach((t, i) => {
+        if (i !== loserIdx) entries.push({ idx: i, delta: pts, reason: `Sobrevivió a ${g.title}` });
+      });
+      if (entries.length) applyScoreBatch(entries);
+      state.currentTurnIndex = (loserIdx + 1) % state.teams.length;
+      state.turnBurstCount = 0; state.gameCardsPlayed++;
+      saveSession();
+      renderLiveTurn();
+      drawNextCard(state.currentCardIndex);
+      renderCurrentCard(false);
+      renderLiveScoreboard(); renderSessionUI();
+      resetStrikes();
+      resetTimer();
+      playSuccessSound();
+      showToast(`💥 Explotó a ${loserName} → +${pts} pts a los demás`, '💣');
+    }
+
+    function finishTeamStreakCard() {
+      state.currentTurnIndex = (state.currentTurnIndex + 1) % state.teams.length;
       state.turnBurstCount = 0; state.gameCardsPlayed++;
       state.tappleUsed = []; renderTappleGrid();
+      saveSession();
+      renderLiveTurn();
       drawNextCard(state.currentCardIndex);
       renderCurrentCard(false);
       renderLiveScoreboard(); renderSessionUI();
       resetStrikes();
       resetTimer();
       playBeep(640, .08, 'triangle');
-      showToast('Nueva tarjeta lista', '🃏');
+      const nextName = state.teams[state.currentTurnIndex]?.name || 'Siguiente';
+      showToast(`Siguiente turno → ${nextName} (nueva tarjeta)`, '🃏');
     }
 
     function reboundToNextTeam() {
