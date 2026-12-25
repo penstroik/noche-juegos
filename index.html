@@ -36,8 +36,11 @@
       <div class="flex items-center gap-2 min-w-0">
         <span class="text-2xl sm:text-3xl shrink-0">🎲</span>
         <div class="min-w-0">
-          <h1 class="font-display text-lg sm:text-2xl font-bold leading-none truncate">Noche de Juegos</h1>
-          <p class="text-[11px] sm:text-xs text-indigo-100 font-medium mt-0.5 truncate">40 juegos · +2.100 tarjetas</p>
+          <div class="flex items-center gap-1.5">
+            <h1 class="font-display text-lg sm:text-2xl font-bold leading-none truncate">Noche de Juegos</h1>
+            <button onclick="openChangelogModal()" class="px-2 py-0.5 rounded-lg bg-white/20 hover:bg-white/30 active:scale-95 text-[11px] font-display font-bold tracking-wide shrink-0 transition" title="Ver historial de versiones">v2.3</button>
+          </div>
+          <p class="text-[11px] sm:text-xs text-indigo-100 font-medium mt-0.5 truncate">40 juegos · Escala 1–3 pts</p>
         </div>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
@@ -309,43 +312,25 @@
         </div>
 
         <div class="mt-4 pt-4 border-t border-amber-200/60 space-y-2.5">
-          <div class="grid grid-cols-3 gap-2">
-            <button onclick="skipCard()" class="py-3 px-2 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-display font-bold text-sm sm:text-base flex flex-col sm:flex-row items-center justify-center gap-1">
-              <span>⏭️</span><span>Saltar</span>
-            </button>
-            <button onclick="scoreCurrentCard(true)" class="py-3 px-2 rounded-2xl bg-amber-400 hover:bg-amber-500 active:scale-95 text-amber-950 font-display font-bold text-sm sm:text-base shadow-sm flex flex-col sm:flex-row items-center justify-center gap-1">
-              <span>🌗</span><span>½ (+<span id="card-half-points-label">5</span>)</span>
-            </button>
-            <button onclick="scoreCurrentCard(false)" class="py-3 px-2 rounded-2xl bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white font-display font-bold text-sm sm:text-base shadow-md flex flex-col sm:flex-row items-center justify-center gap-1">
-              <span>✅</span><span>¡Bien! (+<span id="card-points-label">10</span>)</span>
-            </button>
-          </div>
-
-          <button id="btn-multi-score" onclick="openMultiScoreModal()" class="w-full py-2.5 px-3 rounded-2xl bg-indigo-50 hover:bg-indigo-100 border-2 border-indigo-200 text-indigo-900 font-display font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5">
-            <span>👥</span><span>Repartir puntos a varios equipos (Ronda simultánea)</span>
-          </button>
+          <div id="card-scoring-actions" class="space-y-2"></div>
 
           <div id="duel-rival-actions" class="hidden pt-2 border-t border-dashed border-amber-300/80 animate-pop">
             <span class="text-[11px] font-display font-bold uppercase tracking-wider text-rose-700 block mb-1.5 px-1">⚔️ Resolución rápida de duelo (si ganó el rival):</span>
-            <div class="grid grid-cols-3 gap-2">
-              <button type="button" id="btn-rival-win-full" onclick="scoreRivalDuelWin(false)" class="col-span-2 py-3 px-3 rounded-2xl bg-rose-600 text-white font-display font-bold text-sm sm:text-base shadow-md flex items-center justify-center gap-1.5">
-                <span>⚔️</span><span id="btn-rival-win-full-label">Ganó Rival (+10)</span>
-              </button>
-              <button type="button" id="btn-rival-win-half" onclick="scoreRivalDuelWin(true)" class="col-span-1 py-3 px-2 rounded-2xl bg-rose-100 border-2 border-rose-300 text-rose-900 font-display font-bold text-sm flex items-center justify-center gap-1">
-                <span>🌗</span><span id="btn-rival-win-half-label">½ (+5)</span>
-              </button>
-            </div>
+            <div id="duel-rival-buttons" class="grid grid-cols-3 gap-2"></div>
           </div>
         </div>
       </div>
 
       <div class="card-box p-4 sm:p-5">
-        <div class="flex items-center justify-between mb-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div>
             <h3 class="font-display text-lg font-bold flex items-center gap-2"><span>📊</span> Marcador en Vivo</h3>
-            <p class="text-[11px] text-slate-400">Toca un equipo para darle el turno (conserva el reloj)</p>
+            <p class="text-[11px] text-slate-400">Ajuste directo en escala chica (1–3 pts) · sin toques accidentales</p>
           </div>
-          <button onclick="openVarModal()" class="px-3.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-display font-bold text-xs sm:text-sm active:scale-95">📺 VAR (<span id="var-log-count">0</span>)</button>
+          <div class="flex items-center gap-1.5">
+            <button id="btn-undo-score" onclick="undoLastScore()" disabled class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-400 font-display font-bold text-xs sm:text-sm transition">↩️ Deshacer</button>
+            <button onclick="openVarModal()" class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-display font-bold text-xs sm:text-sm active:scale-95">📺 VAR (<span id="var-log-count">0</span>)</button>
+          </div>
         </div>
         <div id="live-scoreboard" class="space-y-2.5"></div>
         <div class="mt-4 pt-4 border-t border-slate-100">
@@ -459,22 +444,34 @@
     </div>
   </div>
 
+  <!-- MODAL: HISTORIAL DE VERSIONES -->
+  <div id="modal-changelog" class="fixed inset-0 bg-slate-900/65 backdrop-blur-sm z-[9999] hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl max-h-[85vh] flex flex-col shadow-2xl animate-pop">
+      <div class="p-4 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-indigo-50 to-purple-50 rounded-t-3xl">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 block">Versión instalada</span>
+          <h3 class="font-display text-lg font-bold text-slate-900">📋 Noche de Juegos v2.3</h3>
+        </div>
+        <button onclick="closeModal('modal-changelog')" class="w-8 h-8 rounded-full bg-white/80 hover:bg-white font-bold text-slate-600">✕</button>
+      </div>
+      <div id="changelog-list" class="p-4 overflow-y-auto space-y-3 flex-1 text-left"></div>
+      <div class="p-3.5 border-t border-slate-100">
+        <button onclick="closeModal('modal-changelog')" class="w-full py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold text-sm">✓ Cerrar</button>
+      </div>
+    </div>
+  </div>
+
   <div id="modal-multi-score" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[9996] hidden items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl animate-pop space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 id="multi-score-title" class="font-display text-lg font-bold">👥 Repartir Puntos Simultáneos</h3>
+    <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl animate-pop space-y-3.5 max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between shrink-0">
+        <h3 id="multi-score-title" class="font-display text-lg font-bold">👥 Repartir Puntos</h3>
         <button onclick="closeModal('modal-multi-score')" class="w-8 h-8 rounded-full bg-slate-100 font-bold text-slate-600">✕</button>
       </div>
-      <p class="text-xs text-slate-500">Toca todos los equipos que acertaron en esta ronda:</p>
-      <div id="multi-score-teams" class="grid grid-cols-1 gap-2"></div>
-      <div class="flex items-center gap-2 bg-slate-50 p-2.5 rounded-2xl border border-slate-200">
-        <span class="text-xs font-bold text-slate-600">Puntos por equipo:</span>
-        <input type="number" id="multi-score-pts" value="10" class="w-20 px-2.5 py-1.5 rounded-xl bg-white border border-slate-300 font-display font-bold text-center text-sm">
-        <button onclick="setMultiScoreHalf()" class="px-2.5 py-1.5 rounded-xl bg-amber-100 text-amber-900 font-display font-bold text-xs">½ Punto</button>
-      </div>
-      <div class="flex gap-2">
-        <button onclick="closeModal('modal-multi-score')" class="flex-1 py-3 rounded-2xl bg-slate-100 font-display font-bold text-slate-700 text-sm">Cancelar</button>
-        <button onclick="applyMultiScore()" class="flex-1 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-sm shadow-md">✅ Acreditar y seguir</button>
+      <p class="text-xs text-slate-500 shrink-0">Elige cuántos puntos (0, +1, +2, +3 o más) gana cada equipo en esta tarjeta:</p>
+      <div id="multi-score-teams" class="space-y-2 overflow-y-auto flex-1 pr-0.5"></div>
+      <div class="flex gap-2 pt-2 border-t border-slate-100 shrink-0">
+        <button onclick="closeModal('modal-multi-score')" class="px-4 py-3 rounded-2xl bg-slate-100 font-display font-bold text-slate-700 text-sm">Cancelar</button>
+        <button onclick="applyMultiScore()" class="flex-1 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-sm shadow-md">✅ Guardar y pasar tarjeta</button>
       </div>
     </div>
   </div>
@@ -521,8 +518,8 @@
             <input type="number" id="new-game-time" value="45" min="5" max="600" class="w-full px-2.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 font-semibold text-xs">
           </div>
           <div>
-            <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Puntos</label>
-            <input type="number" id="new-game-points" value="10" min="1" max="100" class="w-full px-2.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 font-semibold text-xs">
+            <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Puntos (1–3)</label>
+            <input type="number" id="new-game-points" value="2" min="1" max="20" class="w-full px-2.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 font-semibold text-xs">
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -542,6 +539,10 @@
             <input type="text" id="new-game-rule" placeholder="Ej: 3 respuestas en 5s..." class="w-full px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium">
           </div>
         </div>
+        <label class="flex items-center gap-2 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200 cursor-pointer">
+          <input type="checkbox" id="new-game-burst" class="w-4 h-4 rounded accent-indigo-600">
+          <span class="text-xs font-semibold text-slate-700">⚡ Modo Ráfaga (varias tarjetas por turno sin cortar el reloj, como Tabú o Mímica)</span>
+        </label>
         <div class="bg-indigo-50/70 p-3 rounded-2xl border border-indigo-100 space-y-2.5">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold uppercase text-indigo-900">Tarjetas (<span id="creator-items-count">0</span>)</span>
@@ -623,10 +624,10 @@
         <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-2">
           <select id="var-team-select" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 font-bold text-sm"></select>
           <div class="grid grid-cols-2 gap-1.5">
-            <button onclick="applyVarDecision(5,'Bono creatividad 🌟')" class="py-2 rounded-xl bg-emerald-100 text-emerald-800 font-display font-bold text-xs">+5 Creatividad</button>
-            <button onclick="applyVarDecision(10,'Apelación válida 🤝')" class="py-2 rounded-xl bg-emerald-100 text-emerald-800 font-display font-bold text-xs">+10 Apelación</button>
-            <button onclick="applyVarDecision(20,'Misión Secreta 🤫')" class="py-2 rounded-xl bg-purple-100 text-purple-800 font-display font-bold text-xs">+20 Misión Secreta</button>
-            <button onclick="applyVarDecision(-5,'Penalización 🟨')" class="py-2 rounded-xl bg-rose-100 text-rose-800 font-display font-bold text-xs">-5 Penalización</button>
+            <button onclick="applyVarDecision(1,'Bono creatividad 🌟')" class="py-2 rounded-xl bg-emerald-100 text-emerald-800 font-display font-bold text-xs">+1 Creatividad</button>
+            <button onclick="applyVarDecision(2,'Apelación válida 🤝')" class="py-2 rounded-xl bg-emerald-100 text-emerald-800 font-display font-bold text-xs">+2 Apelación</button>
+            <button onclick="applyVarDecision(3,'Misión Secreta 🤫')" class="py-2 rounded-xl bg-purple-100 text-purple-800 font-display font-bold text-xs">+3 Misión Secreta</button>
+            <button onclick="applyVarDecision(-1,'Penalización 🟨')" class="py-2 rounded-xl bg-rose-100 text-rose-800 font-display font-bold text-xs">−1 Penalización</button>
           </div>
           <div class="flex gap-1.5 pt-1">
             <input type="number" id="var-custom-delta" placeholder="Pts" class="w-20 px-2 py-1.5 rounded-xl bg-white border border-slate-300 text-xs font-bold">
@@ -662,6 +663,38 @@
 
   <script src="./catalogo.js"></script>
   <script>
+    const APP_VERSION = '2.3';
+    const APP_CHANGELOG = [
+      {
+        ver: 'v2.3', date: '24 Dic 2026', title: 'Puntajes claros en escala chica (1–3 pts) + Deshacer',
+        changes: [
+          'Nueva escala equilibrada de 1, 2 y 3 puntos en los 40 juegos para que ningún juego desbalancee la noche.',
+          'Separación clara entre Modo Ráfaga (Tabú, Time\'s Up!, Mímica, Poesía Neandertal: +1 por tarjeta sin cortar el reloj) y Modo Turno (al puntuar +1/+2/+3 pasa automáticamente al siguiente equipo y reinicia el reloj).',
+          'Reparto simultáneo mejorado: asigna 0, +1, +2 o +3 puntos de forma independiente a cada equipo en la misma ronda.',
+          'Botón ↩️ Deshacer en el marcador, botón dedicado 🎯 Turno (sin toques accidentales ni re-sorteo involuntario de la tarjeta), VAR en escala 1–3 y corrección visual de ×2.'
+        ]
+      },
+      {
+        ver: 'v2.2', date: '24 Dic 2026', title: 'Sesiones editables y +2.150 tarjetas',
+        changes: [
+          'Edición completa de las 7 sesiones prearmadas y sesiones propias (nombre, ícono, ambiente, agregar/quitar y reordenar juegos ↑/↓).',
+          'Expansión masiva a mínimo 50 tarjetas únicas en cada uno de los 40 juegos (2.154 tarjetas totales).'
+        ]
+      },
+      {
+        ver: 'v2.1', date: '24 Dic 2026', title: 'Guías paso a paso y corrección de comodines',
+        changes: [
+          'Botón 📖 Cómo se juega con materiales, pasos numerados y ejemplos en los 40 juegos.',
+          'Reemplazo coordinado de etiquetas {JUGADOR}/{LETRA} tanto en el texto principal como en la pista inferior.'
+        ]
+      },
+      {
+        ver: 'v2.0', date: '24 Dic 2026', title: 'Catálogo de 40 juegos y motor v2 en GitHub Pages',
+        changes: [
+          '40 juegos en 6 familias, filtro Familiar/Mixto/Adulto, 19 listas de azar, Reloj Bomba, Modo Secreto, 3 Fases, 3 Strikes y teclado A–Z.'
+        ]
+      }
+    ];
     const STORAGE_KEYS = { SESSION: 'ndj_session_v2', GAMES: 'ndj_games_v2', WILDCARDS: 'ndj_wildcards_v2', CUSTOM_SESSIONS: 'ndj_custom_sessions_v2', SESSIONS: 'ndj_sessions_v2' };
     const SESSION_ICONS = ['🎯', '👨‍👩‍👧‍👦', '🔥', '🍽️', '🕵️', '🎵', '⚡', '🏆', '⭐', '🎉', '🎲', '🍻'];
     const PRESET_SESSIONS = [
@@ -748,7 +781,7 @@
       timerSeconds: 30, timerRemaining: 30, timerRunning: false, timerInterval: null,
       bombMode: false, bombExplodeAt: 0, bombElapsed: 0,
       phaseNumber: 1, phaseSubDeck: [], strikes: [false, false, false], tappleUsed: [],
-      secretSession: null, multiSelectedTeams: [],
+      secretSession: null, multiTeamPoints: [], undoStack: [], turnBurstCount: 0,
       soundEnabled: true, scoreHistory: [], editingGameId: null,
       creatorTempItems: [], lastFocusedCreatorInput: { idx: 0, field: 'main' }, currentResolvedCard: null,
       activeSession: null, sessions: [], editingSessionId: null, customSessionDraftIds: [], customSessionIcon: '⭐', sessionsModalTab: 'presets', openedSessionEditorFromLive: false
@@ -835,11 +868,11 @@
             const dg = defMap.get(g.id);
             if (dg && !g.editedByUser) {
               synced = true;
-              return { ...g, rule: dg.rule, guide: dg.guide, items: !g.isCustom ? JSON.parse(JSON.stringify(dg.items)) : g.items };
+              return { ...g, points: dg.points, burst: Boolean(dg.burst), rule: dg.rule, guide: dg.guide, items: !g.isCustom ? JSON.parse(JSON.stringify(dg.items)) : g.items };
             }
-            if (dg && !g.guide) {
+            if (dg && (typeof g.burst === 'undefined' || !g.guide)) {
               synced = true;
-              return { ...g, guide: dg.guide };
+              return { ...g, burst: typeof g.burst === 'boolean' ? g.burst : Boolean(dg.burst), guide: g.guide || dg.guide };
             }
             return g;
           });
@@ -1698,7 +1731,7 @@
           <div class="space-y-1 min-w-0">
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="px-2 py-0.5 rounded-lg text-[11px] font-bold ${meta.c}">${meta.i} ${meta.l}</span>
-              ${mb ? `<span class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-purple-100 text-purple-800">${mb}</span>` : ''}
+              ${mb ? `<span class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-purple-100 text-purple-800">${mb}</span>` : ''}${g.burst ? '<span class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-amber-100 text-amber-900">⚡ Ráfaga</span>' : ''}
               <span class="text-[11px] font-bold text-slate-400">⏱️ ${g.time}s · ⭐ +${g.points} · 🃏 ${cnt}</span>
             </div>
             <h3 class="font-display text-base sm:text-lg font-bold truncate">${escapeHtml(g.title)}</h3>
@@ -1735,7 +1768,7 @@
     function exportBackupJson() {
       try {
         const now = new Date(), fn = `noche_de_juegos_v2_${now.toISOString().slice(0,10)}.json`;
-        const blob = new Blob([JSON.stringify({ app: 'Noche de Juegos', version: '2.2', exportedAt: now.toISOString(), games: state.games, wildcardPools, sessions: state.sessions }, null, 2)], { type: 'application/json' });
+        const blob = new Blob([JSON.stringify({ app: 'Noche de Juegos', version: APP_VERSION, exportedAt: now.toISOString(), games: state.games, wildcardPools, sessions: state.sessions }, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob), a = document.createElement('a');
         a.href = url; a.download = fn; document.body.appendChild(a); a.click(); document.body.removeChild(a);
         setTimeout(() => URL.revokeObjectURL(url), 1000);
@@ -1822,7 +1855,7 @@
       saveSession();
       const g = getActiveGame(); if (!g) return;
       const sel = document.getElementById('live-game-select'); if (sel) sel.value = id;
-      pauseTimer(); state.doublePoints = false; updateDoubleBtn();
+      pauseTimer(); state.doublePoints = false; state.turnBurstCount = 0; updateDoubleBtn();
       state.bombMode = g.mode === 'bomb'; updateBombBtn();
       state.timerSeconds = g.time; state.timerRemaining = g.time; updateTimerUI();
       state.strikes = [false, false, false]; renderStrikes();
@@ -1901,8 +1934,7 @@
       document.getElementById('card-type-badge').className = `px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${meta.c}`;
       document.getElementById('card-type-badge').textContent = `${meta.i} ${meta.l}`;
       document.getElementById('live-game-rule').textContent = g.rule || 'Toca "Cómo se juega" para ver las instrucciones paso a paso.';
-      document.getElementById('card-points-label').textContent = fullPts;
-      document.getElementById('card-half-points-label').textContent = halfPts;
+      renderCardScoringControls(g, fullPts);
 
       document.getElementById('special-phases-bar').classList.toggle('hidden', g.mode !== 'phases3');
       if (g.mode === 'phases3') {
@@ -1926,9 +1958,7 @@
         document.getElementById('btn-reveal-secret-summary').classList.toggle('hidden', !state.secretSession);
       }
 
-      document.getElementById('btn-multi-score').className = g.mode === 'multi'
-        ? 'w-full py-3 px-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold text-sm shadow-md transition flex items-center justify-center gap-1.5'
-        : 'w-full py-2 px-3 rounded-2xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 font-display font-bold text-xs transition flex items-center justify-center gap-1.5';
+
 
       if (!items.length || state.currentCardIndex < 0 || state.currentCardIndex >= items.length) {
         document.getElementById('card-main-text').textContent = 'Sin tarjetas en este ambiente.';
@@ -1970,14 +2000,98 @@
       state.currentResolvedCard = resolveCardContent(item.main, item.extra, state.currentResolvedCard?.mainPlain);
       renderCurrentCard(true); playBeep(680, .08, 'triangle');
     }
+    function openChangelogModal() {
+      document.getElementById('changelog-list').innerHTML = APP_CHANGELOG.map((rel, idx) => `
+        <div class="rounded-2xl p-3.5 border-2 ${idx === 0 ? 'border-indigo-400 bg-indigo-50/50' : 'border-slate-200 bg-white'} space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-lg font-display font-bold text-xs ${idx === 0 ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700'}">${escapeHtml(rel.ver)}${idx === 0 ? ' · Actual' : ''}</span>
+            <span class="text-[11px] font-semibold text-slate-400">${escapeHtml(rel.date)}</span>
+          </div>
+          <h4 class="font-display font-bold text-sm text-slate-900">${escapeHtml(rel.title)}</h4>
+          <ul class="space-y-1 text-xs text-slate-600 list-disc pl-4">
+            ${rel.changes.map(c => `<li>${escapeHtml(c)}</li>`).join('')}
+          </ul>
+        </div>`).join('');
+      openModal('modal-changelog');
+    }
+
+    function renderCardScoringControls(g, fullPts) {
+      const box = document.getElementById('card-scoring-actions');
+      if (!box || !g) return;
+      const team = state.teams[state.currentTurnIndex];
+      const teamName = team ? team.name : 'Equipo';
+      const isBurst = Boolean(g.burst);
+      const isMulti = g.mode === 'multi';
+      const mult = state.doublePoints ? 2 : 1;
+
+      if (isBurst) {
+        const streak = state.turnBurstCount > 0 ? ` · Llevan ${state.turnBurstCount} en este turno` : '';
+        box.innerHTML = `
+          <div class="flex items-center justify-between px-1 text-[11px] font-bold text-indigo-700">
+            <span>⚡ Modo Ráfaga: suma sin cortar el reloj${streak}</span>
+            <span class="text-slate-400">${escapeHtml(teamName)}</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="skipCard()" class="py-3 px-2 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-display font-bold text-sm flex items-center justify-center gap-1">⏭️ Saltar</button>
+            <button onclick="scoreBurstCard(${fullPts})" class="col-span-2 py-3 px-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white font-display font-bold text-base shadow-md flex items-center justify-center gap-1.5">✅ ¡Punto! (+${fullPts})</button>
+          </div>`;
+        return;
+      }
+
+      if (isMulti) {
+        box.innerHTML = `
+          <button onclick="openMultiScoreModal()" class="w-full py-3.5 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-[.99] text-white font-display font-bold text-sm sm:text-base shadow-md transition flex items-center justify-center gap-1.5">
+            <span>👥</span><span>Repartir puntos de la ronda (1, 2 o 3 pts)</span>
+          </button>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="skipCard()" class="py-2.5 px-2 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-display font-bold text-xs sm:text-sm">⏭️ Saltar tarjeta</button>
+            <button onclick="scoreTurnPoints(${fullPts})" class="py-2.5 px-2 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 font-display font-bold text-xs sm:text-sm truncate">✅ Solo ${escapeHtml(teamName)} (+${fullPts})</button>
+          </div>`;
+        return;
+      }
+
+      // Modo Estándar (1 tarjeta por turno → al puntuar pasa automáticamente al siguiente equipo)
+      const basePts = Math.max(1, Math.min(20, parseInt(g.points, 10) || 2));
+      let levels = [];
+      if (basePts === 1) levels = [1 * mult];
+      else if (basePts === 2) levels = [1 * mult, 2 * mult];
+      else if (basePts === 3) levels = [1 * mult, 2 * mult, 3 * mult];
+      else levels = [Math.max(1, Math.round(fullPts / 2)), fullPts];
+
+      const colsClass = levels.length === 3 ? 'grid-cols-4' : (levels.length === 2 ? 'grid-cols-3' : 'grid-cols-2');
+      const levelBtns = levels.map((pts, idx) => {
+        const isTop = idx === levels.length - 1;
+        const cls = isTop
+          ? 'bg-emerald-500 hover:bg-emerald-600 text-white shadow-md'
+          : (idx === 0 && levels.length === 3 ? 'bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300' : 'bg-amber-400 hover:bg-amber-500 text-amber-950 shadow-sm');
+        return `<button onclick="scoreTurnPoints(${pts})" class="py-3 px-2 rounded-2xl ${cls} active:scale-95 font-display font-bold text-sm sm:text-base transition flex items-center justify-center gap-1">${isTop ? '✅ ' : ''}+${pts}</button>`;
+      }).join('');
+
+      box.innerHTML = `
+        <div class="flex items-center justify-between px-1 text-[11px] font-bold text-slate-500">
+          <span>🎯 Para <strong class="text-slate-700">${escapeHtml(teamName)}</strong> (al puntuar pasa turno)</span>
+          ${state.doublePoints ? '<span class="text-amber-700">⚡ ×2 activo</span>' : ''}
+        </div>
+        <div class="grid ${colsClass} gap-2">
+          <button onclick="skipCard()" class="py-3 px-2 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-display font-bold text-xs sm:text-sm flex items-center justify-center gap-1">⏭️ Saltar</button>
+          ${levelBtns}
+        </div>
+        <button onclick="openMultiScoreModal('🏆 ¿Qué equipo(s) ganaron esta tarjeta?')" class="w-full py-2 px-3 rounded-2xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 font-display font-bold text-xs transition flex items-center justify-center gap-1.5">
+          <span>👥</span><span>Otro ganador / Repartir entre varios equipos</span>
+        </button>`;
+    }
+
     function updateDuelUI(res, fullPts, halfPts) {
-      const box = document.getElementById('duel-rival-actions'), rTeam = res.rivalTeamIndex !== -1 ? state.teams[res.rivalTeamIndex] : null;
-      if (!rTeam) { state.currentRivalTeamId = null; box.classList.add('hidden'); return; }
-      state.currentRivalTeamId = rTeam.id; const th = TEAM_THEMES[rTeam.themeIndex];
-      document.getElementById('btn-rival-win-full').className = `col-span-2 py-3 px-3 rounded-2xl ${th.badge} text-white font-display font-bold text-sm sm:text-base shadow-md transition flex items-center justify-center gap-1.5`;
-      document.getElementById('btn-rival-win-full-label').textContent = `Ganó ${rTeam.name} (+${fullPts})`;
-      document.getElementById('btn-rival-win-half').className = `col-span-1 py-3 px-2 rounded-2xl ${th.bg} border-2 ${th.border} ${th.text} font-display font-bold text-sm transition flex items-center justify-center gap-1`;
-      document.getElementById('btn-rival-win-half-label').textContent = `½ (+${halfPts})`;
+      const box = document.getElementById('duel-rival-actions'), btns = document.getElementById('duel-rival-buttons');
+      const rTeam = res.rivalTeamIndex !== -1 ? state.teams[res.rivalTeamIndex] : null;
+      if (!rTeam || !btns) { state.currentRivalTeamId = null; box.classList.add('hidden'); return; }
+      state.currentRivalTeamId = rTeam.id;
+      const th = TEAM_THEMES[rTeam.themeIndex];
+      const partPts = fullPts > 1 ? Math.max(1, fullPts - 1) : 0;
+      btns.innerHTML = partPts
+        ? `<button type="button" onclick="scoreRivalDuelWin(${fullPts})" class="col-span-2 py-3 px-3 rounded-2xl ${th.badge} text-white font-display font-bold text-sm sm:text-base shadow-md active:scale-95 transition flex items-center justify-center gap-1.5">⚔️ Ganó ${escapeHtml(rTeam.name)} (+${fullPts})</button>
+           <button type="button" onclick="scoreRivalDuelWin(${partPts})" class="col-span-1 py-3 px-2 rounded-2xl ${th.bg} border-2 ${th.border} ${th.text} font-display font-bold text-sm active:scale-95 transition">+${partPts}</button>`
+        : `<button type="button" onclick="scoreRivalDuelWin(${fullPts})" class="col-span-3 py-3 px-3 rounded-2xl ${th.badge} text-white font-display font-bold text-sm sm:text-base shadow-md active:scale-95 transition flex items-center justify-center gap-1.5">⚔️ Ganó ${escapeHtml(rTeam.name)} (+${fullPts})</button>`;
       box.classList.remove('hidden');
     }
 
@@ -2004,7 +2118,7 @@
       } else if (mode === 'secret_missions') {
         const pool = fisherYates(items);
         cards = players.map((p, i) => ({ player: p, title: '🤫 Tus 2 Misiones Secretas', detail: `1) ${pool[(i * 2) % pool.length]?.main || 'Misión 1'}\n\n2) ${pool[(i * 2 + 1) % pool.length]?.main || 'Misión 2'}` }));
-        summary = 'Misiones repartidas. Cada logro suma +20 pts vía VAR.';
+        summary = 'Misiones repartidas. Cada logro suma +3 pts vía VAR.';
       }
       state.secretSession = { cards, step: 0, revealed: false, summary };
       renderSecretModal(); openModal('modal-secret');
@@ -2035,30 +2149,54 @@
     }
 
     function openMultiScoreModal(customTitle = null) {
-      const g = getActiveGame(), mult = state.doublePoints ? 2 : 1;
-      document.getElementById('multi-score-title').textContent = customTitle || '👥 Repartir Puntos Simultáneos';
-      document.getElementById('multi-score-pts').value = (g?.points || 10) * mult;
-      state.multiSelectedTeams = []; renderMultiScoreTeams(); openModal('modal-multi-score');
+      document.getElementById('multi-score-title').textContent = customTitle || '👥 Repartir Puntos de la Ronda';
+      state.multiTeamPoints = state.teams.map(() => 0);
+      renderMultiScoreTeams();
+      openModal('modal-multi-score');
     }
-    function setMultiScoreHalf() { const inp = document.getElementById('multi-score-pts'); inp.value = Math.max(1, Math.round((parseInt(inp.value, 10) || 10) / 2)); }
-    function toggleMultiTeam(idx) {
-      const i = state.multiSelectedTeams.indexOf(idx); if (i === -1) state.multiSelectedTeams.push(idx); else state.multiSelectedTeams.splice(i, 1);
-      renderMultiScoreTeams(); playBeep(580, .05);
+    function setMultiTeamPoints(idx, val) {
+      state.multiTeamPoints[idx] = Math.max(0, val);
+      renderMultiScoreTeams();
+      playBeep(val > 0 ? 600 + val * 40 : 400, .05);
     }
     function renderMultiScoreTeams() {
+      const mult = state.doublePoints ? 2 : 1;
+      const opts = [0, 1 * mult, 2 * mult, 3 * mult];
       document.getElementById('multi-score-teams').innerHTML = state.teams.map((t, i) => {
-        const th = TEAM_THEMES[t.themeIndex], on = state.multiSelectedTeams.includes(i);
-        return `<button onclick="toggleMultiTeam(${i})" class="w-full px-4 py-3 rounded-2xl border-2 flex items-center justify-between transition ${on ? `${th.badge} text-white border-transparent shadow-sm` : `${th.bg} ${th.border} ${th.text}`}"><span class="font-display font-bold text-sm">${escapeHtml(t.name)} (${t.score} pts)</span><span class="font-bold text-base">${on ? '✅' : '⬜'}</span></button>`;
+        const th = TEAM_THEMES[t.themeIndex], pts = state.multiTeamPoints[i] || 0;
+        const pills = opts.map(v => {
+          const on = pts === v;
+          return `<button type="button" onclick="setMultiTeamPoints(${i},${v})" class="px-2.5 py-1.5 rounded-xl font-display font-bold text-xs transition active:scale-90 ${on ? (v === 0 ? 'bg-slate-700 text-white' : `${th.badge} text-white shadow-xs ring-2 ring-offset-1 ring-slate-300`) : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-100'}">${v === 0 ? '0' : `+${v}`}</button>`;
+        }).join('');
+        return `<div class="p-3 rounded-2xl border-2 transition ${pts > 0 ? `${th.bg} ${th.border}` : 'bg-slate-50/70 border-slate-200'} space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-display font-bold text-sm ${pts > 0 ? th.text : 'text-slate-700'} truncate">${escapeHtml(t.name)} <span class="text-xs font-normal opacity-75">(${t.score} pts)</span></span>
+            <span class="font-display font-bold text-sm ${pts > 0 ? 'text-emerald-700' : 'text-slate-400'}">${pts > 0 ? `+${pts} pts` : 'Sin pts'}</span>
+          </div>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            ${pills}
+            <button type="button" onclick="setMultiTeamPoints(${i},${pts + 1})" class="px-2.5 py-1.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-display font-bold text-xs hover:bg-slate-100" title="Sumar 1 más">+</button>
+          </div>
+        </div>`;
       }).join('');
     }
     function applyMultiScore() {
-      const pts = parseInt(document.getElementById('multi-score-pts').value, 10) || 10;
-      if (!state.multiSelectedTeams.length) { showToast('Selecciona al menos 1 equipo', '⚠️'); return; }
       const g = getActiveGame();
-      state.multiSelectedTeams.forEach(idx => addPointsToTeam(idx, pts, `Ronda en ${g.title}`, false));
-      playSuccessSound(); closeModal('modal-multi-score');
-      drawNextCard(state.currentCardIndex); renderCurrentCard(false); resetStrikes();
-      showToast(`+${pts} pts acreditados a ${state.multiSelectedTeams.length} equipo(s)`, '🏆');
+      const entries = [];
+      state.teams.forEach((t, idx) => {
+        const pts = state.multiTeamPoints[idx] || 0;
+        if (pts > 0) entries.push({ idx, delta: pts, reason: `Ronda en ${g.title}` });
+      });
+      if (!entries.length) { showToast('Asigna puntos al menos a 1 equipo', '⚠️'); return; }
+      applyScoreBatch(entries);
+      playSuccessSound();
+      closeModal('modal-multi-score');
+      drawNextCard(state.currentCardIndex);
+      renderCurrentCard(false);
+      renderLiveScoreboard();
+      resetStrikes();
+      resetTimer();
+      showToast(`Puntos repartidos a ${entries.length} equipo(s)`, '🏆');
     }
 
     function renderLiveTurn() {
@@ -2074,12 +2212,23 @@
     }
     function setActiveTurnTeam(idx) {
       if (idx < 0 || idx >= state.teams.length) return;
-      const ch = state.currentTurnIndex !== idx; state.currentTurnIndex = idx; saveSession(); renderLiveTurn(); renderLiveScoreboard();
-      if (ch) { state.currentResolvedCard = null; renderCurrentCard(false); playBeep(600, .07); showToast(`Turno: ${state.teams[idx].name} (reloj conservado)`, '🎯'); }
+      const ch = state.currentTurnIndex !== idx;
+      state.currentTurnIndex = idx;
+      state.turnBurstCount = 0;
+      saveSession(); renderLiveTurn(); renderLiveScoreboard();
+      if (ch) {
+        // Conserva la tarjeta actual intacta (sin re-sortear accidentalmente); solo refresca botones
+        renderCurrentCard(true);
+        playBeep(600, .07);
+        showToast(`Turno: ${state.teams[idx].name} (tarjeta y reloj conservados)`, '🎯');
+      }
     }
     function nextTurn() {
-      state.currentTurnIndex = (state.currentTurnIndex + 1) % state.teams.length; saveSession(); renderLiveTurn(); renderLiveScoreboard();
-      drawNextCard(state.currentCardIndex); renderCurrentCard(false); resetTimer(); resetStrikes(); playBeep(640, .08);
+      state.currentTurnIndex = (state.currentTurnIndex + 1) % state.teams.length;
+      state.turnBurstCount = 0;
+      saveSession(); renderLiveTurn();
+      drawNextCard(state.currentCardIndex); renderCurrentCard(false); renderLiveScoreboard();
+      resetTimer(); resetStrikes(); playBeep(640, .08);
     }
 
     function toggleBombMode() {
@@ -2146,45 +2295,130 @@
       else { d.className = 'font-display text-4xl sm:text-6xl font-bold text-slate-800 tabular-nums'; bar.className = 'h-full bg-emerald-500 rounded-full'; }
     }
 
-    function skipCard() { drawNextCard(state.currentCardIndex); renderCurrentCard(false); resetStrikes(); playBeep(400, .07); }
-    function scoreCurrentCard(isHalf) {
-      const g = getActiveGame(), mult = state.doublePoints ? 2 : 1, base = g.points * mult;
-      const pts = isHalf ? Math.max(1, Math.round(base / 2)) : base;
-      addPointsToTeam(state.currentTurnIndex, pts, `${isHalf ? '½ Punto' : 'Acierto'}${mult > 1 ? ' (×2)' : ''} en ${g.title}`);
-      isHalf ? playBeep(587, .12, 'triangle') : playSuccessSound();
-      drawNextCard(state.currentCardIndex); renderCurrentCard(false); resetStrikes();
+    function skipCard() { drawNextCard(state.currentCardIndex); renderCurrentCard(false); renderLiveScoreboard(); resetStrikes(); playBeep(400, .07); }
+
+    function scoreBurstCard(pts) {
+      const g = getActiveGame(), mult = state.doublePoints ? 2 : 1;
+      const val = pts || (g.points * mult);
+      applyScoreBatch([{ idx: state.currentTurnIndex, delta: val, reason: `Acierto${mult > 1 ? ' (×2)' : ''} en ${g.title}` }]);
+      state.turnBurstCount++;
+      playSuccessSound();
+      drawNextCard(state.currentCardIndex);
+      renderCurrentCard(false);
+      renderLiveScoreboard();
+      resetStrikes();
+      showToast(`${state.teams[state.currentTurnIndex]?.name || 'Equipo'}: +${val} pt (llevan ${state.turnBurstCount})`, '⚡');
     }
-    function scoreRivalDuelWin(isHalf) {
-      const rIdx = state.teams.findIndex(t => t.id === state.currentRivalTeamId); if (rIdx === -1) return;
-      const g = getActiveGame(), mult = state.doublePoints ? 2 : 1, base = g.points * mult;
-      const pts = isHalf ? Math.max(1, Math.round(base / 2)) : base;
-      addPointsToTeam(rIdx, pts, `Duelo ganado en ${g.title}`, false);
-      isHalf ? playBeep(587, .12, 'triangle') : playSuccessSound();
+
+    function scoreTurnPoints(pts) {
+      const g = getActiveGame(), curIdx = state.currentTurnIndex, curName = state.teams[curIdx]?.name || 'Equipo';
+      const wasDouble = state.doublePoints;
+      applyScoreBatch([{ idx: curIdx, delta: pts, reason: `Ronda${wasDouble ? ' (×2)' : ''} en ${g.title}` }]);
+      pts >= (g.points || 2) ? playSuccessSound() : playBeep(587, .12, 'triangle');
       state.currentTurnIndex = (state.currentTurnIndex + 1) % state.teams.length;
-      saveSession(); renderLiveTurn(); renderLiveScoreboard();
-      drawNextCard(state.currentCardIndex); renderCurrentCard(false); resetTimer();
+      state.turnBurstCount = 0;
+      saveSession();
+      renderLiveTurn();
+      drawNextCard(state.currentCardIndex);
+      renderCurrentCard(false);
+      renderLiveScoreboard();
+      resetTimer();
+      resetStrikes();
+      const nextName = state.teams[state.currentTurnIndex]?.name || 'Siguiente';
+      showToast(`${curName} +${pts} pt${pts === 1 ? '' : 's'} → Sigue ${nextName}`, '⭐');
+    }
+
+    function scoreRivalDuelWin(pts) {
+      const rIdx = state.teams.findIndex(t => t.id === state.currentRivalTeamId); if (rIdx === -1) return;
+      const g = getActiveGame();
+      applyScoreBatch([{ idx: rIdx, delta: pts, reason: `Duelo ganado en ${g.title}` }]);
+      playSuccessSound();
+      state.currentTurnIndex = (state.currentTurnIndex + 1) % state.teams.length;
+      state.turnBurstCount = 0;
+      saveSession();
+      renderLiveTurn();
+      drawNextCard(state.currentCardIndex);
+      renderCurrentCard(false);
+      renderLiveScoreboard();
+      resetTimer();
       showToast(`⚔️ ¡${state.teams[rIdx].name} ganó el duelo (+${pts} pts)!`, '⚔️');
     }
+
+    function applyScoreBatch(entries) {
+      const snap = [];
+      const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      entries.forEach(({ idx, delta, reason }) => {
+        const t = state.teams[idx]; if (!t) return;
+        const prev = t.score;
+        t.score = Math.max(0, t.score + delta);
+        const applied = t.score - prev;
+        snap.push({ idx, prevScore: prev, teamName: t.name, applied });
+        state.scoreHistory.unshift({ teamName: t.name, delta: applied, reason: reason || 'Manual', time: timeStr });
+      });
+      if (snap.length) {
+        state.undoStack.push({ snap, historyCount: snap.length });
+        if (state.undoStack.length > 25) state.undoStack.shift();
+      }
+      saveSession();
+      document.getElementById('var-log-count').textContent = state.scoreHistory.length;
+      updateUndoButton();
+    }
+
     function addPointsToTeam(idx, delta, reason = 'Manual', toast = true) {
       const t = state.teams[idx]; if (!t) return;
-      t.score = Math.max(0, t.score + delta);
-      state.scoreHistory.unshift({ teamName: t.name, delta, reason, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
-      saveSession(); document.getElementById('var-log-count').textContent = state.scoreHistory.length; renderLiveScoreboard();
-      if (toast) showToast(`${t.name}: ${delta > 0 ? '+' : ''}${delta} pts`, delta > 0 ? '⭐' : '📉');
+      applyScoreBatch([{ idx, delta, reason }]);
+      renderLiveScoreboard();
+      if (toast) showToast(`${t.name}: ${delta > 0 ? '+' : ''}${delta} pt${Math.abs(delta) === 1 ? '' : 's'}`, delta > 0 ? '⭐' : '📉');
     }
+
+    function undoLastScore() {
+      if (!state.undoStack.length) return;
+      const last = state.undoStack.pop();
+      last.snap.forEach(({ idx, prevScore }) => {
+        if (state.teams[idx]) state.teams[idx].score = prevScore;
+      });
+      state.scoreHistory.splice(0, last.historyCount);
+      saveSession();
+      document.getElementById('var-log-count').textContent = state.scoreHistory.length;
+      updateUndoButton();
+      renderLiveScoreboard();
+      playBeep(420, .09, 'triangle');
+      const summary = last.snap.map(s => `${s.teamName} (${s.applied >= 0 ? '+' : ''}${s.applied})`).join(', ');
+      showToast(`Deshecho: ${summary}`, '↩️');
+    }
+
+    function updateUndoButton() {
+      const b = document.getElementById('btn-undo-score');
+      if (!b) return;
+      const has = state.undoStack.length > 0;
+      b.disabled = !has;
+      b.className = has
+        ? 'px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-display font-bold text-xs sm:text-sm active:scale-95 transition'
+        : 'px-3 py-1.5 rounded-xl bg-slate-100 text-slate-400 font-display font-bold text-xs sm:text-sm cursor-not-allowed transition';
+    }
+
     function renderLiveScoreboard() {
-      const step = (getActiveGame()?.points || 10) * (state.doublePoints ? 2 : 1);
+      const step = (getActiveGame()?.points || 2) * (state.doublePoints ? 2 : 1);
+      updateUndoButton();
       document.getElementById('live-scoreboard').innerHTML = state.teams.map((t, i) => {
         const th = TEAM_THEMES[t.themeIndex], on = i === state.currentTurnIndex;
-        return `<div onclick="setActiveTurnTeam(${i})" class="cursor-pointer p-3 rounded-2xl border-2 transition flex flex-wrap items-center justify-between gap-2 ${on ? `${th.bg} ${th.border} ring-2 ring-offset-1 ring-indigo-300` : 'bg-slate-50/70 border-slate-200/80'}">
-          <div class="flex items-center gap-2 min-w-0"><span class="w-3.5 h-3.5 rounded-full ${th.badge} shrink-0"></span>
-          <div class="min-w-0"><p class="font-display font-bold text-base truncate">${escapeHtml(t.name)}</p>${on ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md ${th.badge} text-white">🎯 EN TURNO</span>` : '<span class="text-[10px] text-slate-400">Toca para turno</span>'}</div></div>
-          <div onclick="event.stopPropagation()" class="flex items-center gap-1.5 ml-auto">
-            <button onclick="addPointsToTeam(${i},-1,'Ajuste -1')" class="w-8 h-8 rounded-xl bg-rose-100 text-rose-800 font-display font-bold text-xs">−1</button>
-            <span class="font-display font-bold text-2xl min-w-[3rem] text-center tabular-nums">${t.score}</span>
-            <button onclick="addPointsToTeam(${i},1,'Ajuste +1')" class="w-8 h-8 rounded-xl bg-amber-100 text-amber-900 font-display font-bold text-xs">+1</button>
-            <button onclick="addPointsToTeam(${i},${step},'Punto +${step}')" class="px-2.5 h-8 rounded-xl bg-emerald-500 text-white font-display font-bold text-xs">+${step}</button>
-          </div></div>`;
+        return `<div class="p-3 rounded-2xl border-2 transition flex flex-wrap items-center justify-between gap-2 ${on ? `${th.bg} ${th.border} ring-2 ring-offset-1 ring-indigo-300` : 'bg-slate-50/70 border-slate-200/80'}">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-3.5 h-3.5 rounded-full ${th.badge} shrink-0"></span>
+            <div class="min-w-0">
+              <p class="font-display font-bold text-base truncate">${escapeHtml(t.name)}</p>
+              ${on
+                ? `<span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-md ${th.badge} text-white">🎯 EN TURNO</span>`
+                : `<button type="button" onclick="setActiveTurnTeam(${i})" class="text-[10px] font-display font-bold px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-600 hover:bg-indigo-50 hover:text-indigo-700 active:scale-95 transition">🎯 Dar turno</button>`}
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 ml-auto">
+            <button type="button" onclick="addPointsToTeam(${i},-1,'Ajuste −1')" class="w-8 h-8 rounded-xl bg-rose-100 hover:bg-rose-200 active:scale-90 text-rose-800 font-display font-bold text-xs">−1</button>
+            <span class="font-display font-bold text-2xl min-w-[2.5rem] text-center tabular-nums">${t.score}</span>
+            <button type="button" onclick="addPointsToTeam(${i},1,'Ajuste +1')" class="w-8 h-8 rounded-xl bg-amber-100 hover:bg-amber-200 active:scale-90 text-amber-900 font-display font-bold text-xs">+1</button>
+            ${step > 1 ? `<button type="button" onclick="addPointsToTeam(${i},${step},'Punto +${step}')" class="px-2.5 h-8 rounded-xl bg-emerald-500 hover:bg-emerald-600 active:scale-90 text-white font-display font-bold text-xs">+${step}</button>` : ''}
+          </div>
+        </div>`;
       }).join('');
     }
     function openVarModal() {
@@ -2212,9 +2446,10 @@
       document.getElementById('new-game-family').value = g?.family || 'rapidez';
       document.getElementById('new-game-type').value = g?.type || 'trivia';
       document.getElementById('new-game-time').value = g?.time || 45;
-      document.getElementById('new-game-points').value = g?.points || 10;
+      document.getElementById('new-game-points').value = g?.points || 2;
       document.getElementById('new-game-mode').value = g?.mode || 'normal';
       document.getElementById('new-game-rule').value = g?.rule || '';
+      document.getElementById('new-game-burst').checked = Boolean(g?.burst);
       state.creatorTempItems = g ? JSON.parse(JSON.stringify(g.items)) : [{ main: '', extra: '', tone: 'familiar' }];
       renderCreatorWildcardChips(); renderCreatorItems(); openModal('modal-game-creator');
     }
@@ -2258,7 +2493,8 @@
         id: state.editingGameId || `custom-${Date.now()}`, title,
         family: document.getElementById('new-game-family').value, type: document.getElementById('new-game-type').value,
         mode: document.getElementById('new-game-mode').value, time: Math.max(5, parseInt(document.getElementById('new-game-time').value, 10) || 45),
-        points: Math.max(1, parseInt(document.getElementById('new-game-points').value, 10) || 10),
+        points: Math.max(1, parseInt(document.getElementById('new-game-points').value, 10) || 2),
+        burst: Boolean(document.getElementById('new-game-burst').checked),
         rule: document.getElementById('new-game-rule').value.trim(),
         guide: existing?.guide || null,
         isCustom: existing ? Boolean(existing.isCustom) : true,
@@ -2319,13 +2555,13 @@
 
     function confirmNewPartyReset() {
       pauseTimer(); state.teams.forEach(t => { t.score = 0; t.members = []; });
-      state.scoreHistory = []; state.currentTurnIndex = 0; state.activeSession = null; teamPlayerPools = {}; rivalPlayerPools = {}; activeWildcardRemaining = {};
+      state.scoreHistory = []; state.undoStack = []; state.turnBurstCount = 0; state.currentTurnIndex = 0; state.activeSession = null; teamPlayerPools = {}; rivalPlayerPools = {}; activeWildcardRemaining = {};
       saveSession(); document.getElementById('var-log-count').textContent = '0';
       renderParticipants(); renderTeams(); selectLiveGame(state.activeGameId, false); renderLiveTurn(); renderLiveScoreboard();
       closeModal('modal-new-party'); closePodium(); playSuccessSound(); showToast('¡Nueva partida lista!', '🔄');
     }
     function resetScoresForNewParty() {
-      state.teams.forEach(t => t.score = 0); state.scoreHistory = []; state.currentTurnIndex = 0; saveSession();
+      state.teams.forEach(t => t.score = 0); state.scoreHistory = []; state.undoStack = []; state.turnBurstCount = 0; state.currentTurnIndex = 0; saveSession();
       document.getElementById('var-log-count').textContent = '0'; renderLiveScoreboard(); renderLiveTurn(); closePodium(); showToast('Marcadores en 0', '🔄');
     }
     function launchTiebreakerDuel() {
