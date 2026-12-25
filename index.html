@@ -91,7 +91,7 @@
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
             <h1 class="font-display text-lg sm:text-2xl font-bold leading-none truncate">Noche de Juegos</h1>
-            <button onclick="openChangelogModal()" class="px-2 py-0.5 rounded-lg bg-white/20 hover:bg-white/30 active:scale-95 text-[11px] font-display font-bold tracking-wide shrink-0 transition" title="Ver historial de versiones">v2.5</button>
+            <button onclick="openChangelogModal()" class="px-2 py-0.5 rounded-lg bg-white/20 hover:bg-white/30 active:scale-95 text-[11px] font-display font-bold tracking-wide shrink-0 transition" title="Ver historial de versiones">v2.5.1</button>
           </div>
           <p class="text-[11px] sm:text-xs text-indigo-100 font-medium mt-0.5 truncate">40 juegos · Modo noche + SFX</p>
         </div>
@@ -551,7 +551,7 @@
       <div class="p-4 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-indigo-50 to-purple-50 rounded-t-3xl">
         <div>
           <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 block">Versión instalada</span>
-          <h3 class="font-display text-lg font-bold text-slate-900">📋 Noche de Juegos v2.5</h3>
+          <h3 class="font-display text-lg font-bold text-slate-900">📋 Noche de Juegos v2.5.1</h3>
         </div>
         <button onclick="closeModal('modal-changelog')" class="w-8 h-8 rounded-full bg-white/80 hover:bg-white font-bold text-slate-600">✕</button>
       </div>
@@ -776,7 +776,7 @@
 
   <script src="./catalogo.js"></script>
   <script>
-    const APP_VERSION = '2.5';
+    const APP_VERSION = '2.5.1';
     const GAME_FLOW_DEFAULTS = {
       'cultura-chupistica': 'continuous',
       'la-bomba': 'continuous',
@@ -804,7 +804,7 @@
     const CONTINUOUS_NO_ROTATE_IDS = new Set(['que-dice-la-gente']);
     const APP_CHANGELOG = [
       {
-        ver: 'v2.5', date: '24 Dic 2026', title: 'Modo oscuro, Wake Lock, SFX, Rosters y herramientas de show',
+        ver: 'v2.5.1', date: '24 Dic 2026', title: 'Modo oscuro, Wake Lock, SFX, Rosters y herramientas de show',
         changes: [
           'Pantalla siempre encendida (Wake Lock) automática mientras estás en ¡A Jugar! o con el reloj corriendo.',
           'Modo oscuro (🌙) para jugar cómodo de noche sin encandilar ni delatar tarjetas secretas.',
@@ -3341,8 +3341,7 @@
         varHighlights.forEach(v => lines.push(`• ${v.teamName}: ${v.delta >= 0 ? '+' : ''}${v.delta} (${v.reason.replace(/^VAR:\s*/, '')})`));
       }
 
-      const text = lines.join('
-');
+      const text = lines.join('\n');
       const done = () => { playSuccessSound(); showToast('Resumen copiado — ¡pégalo en WhatsApp!', '📋'); };
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopyText(text, done));
